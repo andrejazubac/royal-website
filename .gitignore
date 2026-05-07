@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Raw source images — upload to Sanity directly
+/raw/
+/convert-heic.mjs
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
