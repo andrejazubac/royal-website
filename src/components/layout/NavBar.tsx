@@ -50,7 +50,7 @@ export function NavBar() {
             alt="Royal Construction"
             width={220}
             height={80}
-            style={{ height: '78px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
             priority
           />
         </Link>

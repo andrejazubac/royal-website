@@ -5,7 +5,7 @@ import type { ProjectCardData } from '@/types'
 
 async function getProjects(): Promise<ProjectCardData[]> {
   try {
-    return await sanityClient.fetch(allProjectsQuery)
+    return await sanityClient.fetch(allProjectsQuery, {}, { next: { revalidate: 60 } })
   } catch {
     return []
   }

@@ -35,7 +35,7 @@ export function HeroSection() {
   }, [])
 
   return (
-    <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '64px', overflow: 'hidden' }}>
+    <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', paddingBottom: '48px', overflow: 'hidden' }}>
       {/* Background image */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}>
         <Image
@@ -46,17 +46,31 @@ export function HeroSection() {
           priority
           sizes="100vw"
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #0E0D0B 0%, rgba(14,13,11,0.55) 50%, rgba(14,13,11,0.10) 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #0E0D0B 0%, rgba(14,13,11,0.6) 50%, rgba(14,13,11,0.15) 100%)' }} />
       </div>
 
+      {/* Label — hidden on mobile, visible md+ */}
+      <span
+        ref={labelRef}
+        className="label hidden md:block"
+        style={{
+          position: 'absolute',
+          bottom: '160px',
+          right: 'clamp(20px, 5vw, 80px)',
+          zIndex: 10,
+          opacity: 0,
+          color: '#6B6560',
+        }}
+      >
+        Est. 2006 — Belgrade, Serbia
+      </span>
+
+      {/* Content */}
       <div style={{ position: 'relative', zIndex: 10, paddingLeft: 'clamp(20px, 5vw, 80px)', paddingRight: 'clamp(20px, 5vw, 80px)' }}>
-        <span ref={labelRef} className="label" style={{ opacity: 0, display: 'block', marginBottom: '24px' }}>
-          Est. 2006 — Belgrade, Serbia
-        </span>
 
         <h1
           className="display-xl"
-          style={{ marginBottom: '32px', maxWidth: '900px' }}
+          style={{ marginBottom: '24px', maxWidth: '900px' }}
           aria-label="Spaces Built to Last Generations."
         >
           <span ref={line1Ref} style={{ display: 'block', opacity: 0 }}>Spaces Built</span>
@@ -64,12 +78,12 @@ export function HeroSection() {
           <span ref={line3Ref} style={{ display: 'block', opacity: 0 }}>Generations.</span>
         </h1>
 
-        <p ref={subRef} className="body-lg" style={{ opacity: 0, maxWidth: '440px', marginBottom: '40px' }}>
+        <p ref={subRef} className="body-lg" style={{ opacity: 0, maxWidth: '440px', marginBottom: '32px' }}>
           Royal constructs premium residential and commercial properties
           for clients who measure quality in decades, not years.
         </p>
 
-        <div ref={ctaRef} style={{ opacity: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '24px' }}>
+        <div ref={ctaRef} style={{ opacity: 0, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '16px' }}>
           <Link
             href="/contact"
             style={{
@@ -78,7 +92,7 @@ export function HeroSection() {
               gap: '12px',
               background: '#C9A96E',
               color: '#0E0D0B',
-              padding: '18px 32px',
+              padding: '16px 28px',
               fontSize: '11px',
               fontWeight: 600,
               letterSpacing: '0.14em',
@@ -113,8 +127,8 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
-      <div style={{ position: 'absolute', bottom: '32px', right: '32px', zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
+      {/* Scroll indicator — hidden on mobile */}
+      <div className="hidden md:flex" style={{ position: 'absolute', bottom: '32px', right: '32px', zIndex: 10, flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
         <span className="label" style={{ color: '#6B6560', writingMode: 'vertical-rl' }}>Scroll</span>
         <div style={{ width: '1px', height: '64px', background: 'linear-gradient(to bottom, #2A2520, transparent)' }} />
       </div>

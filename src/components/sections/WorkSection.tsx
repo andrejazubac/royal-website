@@ -46,7 +46,7 @@ const PLACEHOLDER_IMAGES = [
 
 async function getProjects(): Promise<ProjectCardData[]> {
   try {
-    return await sanityClient.fetch(featuredProjectsQuery)
+    return await sanityClient.fetch(featuredProjectsQuery, {}, { next: { revalidate: 60 } })
   } catch {
     return []
   }
