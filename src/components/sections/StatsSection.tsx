@@ -43,19 +43,20 @@ export function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="px-container py-section bg-[#EDE6D8] border-y border-[#D4C8B4]"
+      className="px-container py-section"
+      style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">
         {stats.map((stat, i) => (
           <div
             key={i}
-            className="flex flex-col gap-3 md:border-r md:border-[#D4C8B4] last:border-0 md:px-12 first:pl-0"
+            className="flex flex-col gap-3 md:px-12 first:pl-0"
+            style={{ borderRight: i < stats.length - 1 ? '1px solid var(--border)' : 'none' }}
             data-reveal
           >
             <span
               data-count={i}
-              className="text-[#1C1814]"
-              style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(52px, 6vw, 96px)', fontWeight: 400, lineHeight: 1 }}
+              style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(52px, 6vw, 96px)', fontWeight: 400, lineHeight: 1, color: 'var(--text)' }}
             >
               0{stat.suffix}
             </span>

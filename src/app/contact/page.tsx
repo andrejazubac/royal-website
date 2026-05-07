@@ -13,7 +13,7 @@ export default function ContactPage() {
       <NavBar />
 
       <main>
-        {/* ── Hero ── full height, heading clears navbar via explicit style */}
+        {/* ── Hero ── */}
         <section
           className="px-container flex flex-col justify-end"
           style={{ paddingTop: '160px', paddingBottom: '80px', minHeight: '60vh' }}
@@ -23,20 +23,20 @@ export default function ContactPage() {
             Let&apos;s build
             <br />
             something{' '}
-            <span className="text-[#C9A96E]">permanent.</span>
+            <span style={{ color: 'var(--accent)' }}>permanent.</span>
           </h1>
         </section>
 
         {/* ── Body ── info + form */}
         <section
-          className="px-container border-t border-[#2A2520]"
-          style={{ paddingTop: '80px', paddingBottom: '120px' }}
+          className="px-container"
+          style={{ borderTop: '1px solid var(--border)', paddingTop: '80px', paddingBottom: '120px' }}
         >
           <div className="grid grid-cols-1 lg:grid-cols-12" style={{ gap: '80px' }}>
 
             {/* Left — contact info */}
             <div className="lg:col-span-4" style={{ display: 'flex', flexDirection: 'column', gap: '48px' }}>
-              <p className="text-[#F0EBE0]" style={{ fontSize: '18px', lineHeight: '1.7' }}>
+              <p style={{ color: 'var(--text)', fontSize: '18px', lineHeight: '1.7' }}>
                 We take on a limited number of projects per year to ensure every
                 client receives our full attention.
               </p>
@@ -49,14 +49,14 @@ export default function ContactPage() {
                 ].map(([lbl, val]) => (
                   <div key={lbl}>
                     <p className="label" style={{ marginBottom: '8px' }}>{lbl}</p>
-                    <p className="text-[#F0EBE0]" style={{ fontSize: '17px' }}>{val}</p>
+                    <p style={{ color: 'var(--text)', fontSize: '17px' }}>{val}</p>
                   </div>
                 ))}
               </div>
 
-              <div style={{ borderTop: '1px solid #2A2520', paddingTop: '32px' }}>
+              <div style={{ borderTop: '1px solid var(--border)', paddingTop: '32px' }}>
                 <p className="label" style={{ marginBottom: '8px' }}>Response time</p>
-                <p style={{ color: '#C5C0BA', fontSize: '15px', lineHeight: '1.6' }}>
+                <p style={{ color: 'var(--text-muted)', fontSize: '15px', lineHeight: '1.6' }}>
                   We respond within 24 hours on business days.
                 </p>
               </div>

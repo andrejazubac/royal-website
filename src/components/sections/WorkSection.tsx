@@ -57,12 +57,13 @@ export async function WorkSection() {
   const projects = sanityProjects.length > 0 ? sanityProjects : PLACEHOLDER_PROJECTS
 
   return (
-    <section className="px-container py-section border-t border-[#D4C8B4]">
+    <section className="px-container py-section" style={{ borderTop: '1px solid var(--border)' }}>
       <div className="flex items-end justify-between mb-16">
         <span className="label">05 — Selected Work</span>
         <Link
           href="/projects"
-          className="label text-[#A8998A] hover:text-[#7A8C68] transition-colors duration-300"
+          className="label transition-colors duration-300"
+          style={{ color: 'var(--text-dim)' }}
         >
           All projects &#8594;
         </Link>
@@ -81,7 +82,7 @@ export async function WorkSection() {
               href={`/projects/${project.slug.current}`}
               className={`group block overflow-hidden ${isLarge ? 'lg:col-span-7' : 'lg:col-span-5'}`}
             >
-              <div className={`relative overflow-hidden bg-[#E8E0D0] ${isLarge ? 'aspect-[4/3]' : 'aspect-square'}`}>
+              <div className={`relative overflow-hidden ${isLarge ? 'aspect-[4/3]' : 'aspect-square'}`} style={{ background: 'var(--bg-surface)' }}>
                 <Image
                   src={imgSrc}
                   alt={project.title}
@@ -89,17 +90,17 @@ export async function WorkSection() {
                   className="object-cover img-premium"
                   sizes={isLarge ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 42vw'}
                 />
-                <div className="absolute inset-0 bg-[#0E0D0B]/20 group-hover:bg-[#0E0D0B]/10 transition-all duration-500" />
+                <div className="absolute inset-0 transition-all duration-500" style={{ background: 'rgba(14,13,11,0.2)' }} />
               </div>
 
               <div className="mt-5 flex items-start justify-between">
                 <div>
-                  <h3 className="text-[#1C1814] text-lg font-light" style={{ fontFamily: 'var(--font-playfair)' }}>
+                  <h3 className="text-lg font-light" style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}>
                     {project.title}
                   </h3>
-                  <p className="label mt-1 text-[#A8998A]">{project.location}</p>
+                  <p className="label mt-1" style={{ color: 'var(--text-dim)' }}>{project.location}</p>
                 </div>
-                <span className="label text-[#D4C8B4] group-hover:text-[#7A8C68] transition-colors duration-300 mt-1">
+                <span className="label mt-1 transition-colors duration-300" style={{ color: 'var(--border)' }}>
                   {project.year}
                 </span>
               </div>

@@ -21,12 +21,13 @@ export function ProcessSection() {
         {steps.map((step) => (
           <div
             key={step.number}
-            className="border-l border-[#D4C8B4] pl-8 pr-6 py-8 space-y-4"
+            className="pl-8 pr-6 py-8 space-y-4"
+            style={{ borderLeft: '1px solid var(--border)' }}
             data-reveal
           >
             <span className="label">{step.number}</span>
-            <h3 className="display-md text-[#1C1814] mt-4">{step.title}</h3>
-            <p className="text-[#7A6A58] text-base leading-relaxed mt-3">{step.description}</p>
+            <h3 className="display-md mt-4" style={{ color: 'var(--text)' }}>{step.title}</h3>
+            <p className="text-base leading-relaxed mt-3" style={{ color: 'var(--text-muted)' }}>{step.description}</p>
           </div>
         ))}
       </div>

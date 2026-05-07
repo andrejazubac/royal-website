@@ -12,7 +12,7 @@ export default function ProjectsPage() {
     <>
       <NavBar />
       <main className="min-h-screen">
-        <div className="px-container pt-40 pb-16 border-b border-[#2A2520]">
+        <div className="px-container pt-40 pb-16" style={{ borderBottom: '1px solid var(--border)' }}>
           <span className="label block mb-6">All work</span>
           <h1 className="display-xl max-w-2xl">
             Projects built

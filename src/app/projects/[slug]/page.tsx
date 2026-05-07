@@ -65,16 +65,16 @@ export default async function ProjectPage({ params }: Props) {
             priority
             sizes="100vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0E0D0B] via-transparent to-transparent" />
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--bg) 0%, transparent 60%)' }} />
           <div className="absolute bottom-12 px-container inset-x-0">
             <span className="label block mb-4 capitalize">{project.category} — {project.year}</span>
             <h1 className="display-xl max-w-3xl">{project.title}</h1>
-            <p className="label mt-4 text-[#6B6560]">{project.location}</p>
+            <p className="label mt-4" style={{ color: 'var(--text-dim)' }}>{project.location}</p>
           </div>
         </div>
 
         {/* Info */}
-        <div className="px-container py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 border-b border-[#2A2520]">
+        <div className="px-container py-20 grid grid-cols-1 lg:grid-cols-12 gap-12" style={{ borderBottom: '1px solid var(--border)' }}>
           <div className="lg:col-span-4 space-y-8">
             {[
               ['Category', project.category],
@@ -83,12 +83,12 @@ export default async function ProjectPage({ params }: Props) {
             ].map(([label, value]) => (
               <div key={label as string}>
                 <p className="label">{label as string}</p>
-                <p className="text-[#F0EBE0] mt-1 capitalize">{String(value)}</p>
+                <p className="mt-1 capitalize" style={{ color: 'var(--text)' }}>{String(value)}</p>
               </div>
             ))}
           </div>
           <div className="lg:col-span-8">
-            <p className="body-lg text-[#F0EBE0] text-lg leading-relaxed">{project.description}</p>
+            <p className="body-lg" style={{ color: 'var(--text)' }}>{project.description}</p>
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export default async function ProjectPage({ params }: Props) {
           <div className="px-container py-20">
             <div className="flex items-center justify-between mb-12">
               <span className="label">Gallery</span>
-              <span className="label text-[#6B6560]">{project.gallery.length} images</span>
+              <span className="label" style={{ color: 'var(--text-dim)' }}>{project.gallery.length} images</span>
             </div>
             <ProjectLightbox images={project.gallery} projectTitle={project.title} />
           </div>

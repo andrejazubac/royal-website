@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger)
 
 const Logo3DCanvas = dynamic(() => import('./_Logo3DCanvas'), {
   ssr: false,
-  loading: () => <div style={{ width: '100%', height: '100%', background: '#0E0D0B' }} />,
+  loading: () => <div style={{ width: '100%', height: '100%', background: 'var(--bg)' }} />,
 })
 
 export function Logo3DSection() {
@@ -38,7 +38,7 @@ export function Logo3DSection() {
         position: 'relative',
         width: '100%',
         height: '25vh',
-        background: '#0E0D0B',
+        background: 'var(--bg)',
         overflow: 'hidden',
       }}
     >
@@ -50,7 +50,7 @@ export function Logo3DSection() {
           top: '48px',
           left: 'clamp(20px, 5vw, 80px)',
           zIndex: 10,
-          color: '#3A3530',
+          color: 'var(--border-mid)',
           pointerEvents: 'none',
         }}
       >
@@ -63,7 +63,7 @@ export function Logo3DSection() {
           bottom: '48px',
           right: 'clamp(20px, 5vw, 80px)',
           zIndex: 10,
-          color: '#3A3530',
+          color: 'var(--border-mid)',
           pointerEvents: 'none',
         }}
       >

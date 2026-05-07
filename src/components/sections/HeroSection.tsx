@@ -44,8 +44,8 @@ export function HeroSection() {
           priority
           sizes="100vw"
         />
-        {/* Gradient: cream at bottom bleeds into the page, subtle overlay on top */}
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, #F5F0E8 0%, rgba(245,240,232,0.82) 18%, rgba(245,240,232,0.2) 50%, transparent 100%)' }} />
+        {/* Gradient blends into page background color regardless of theme */}
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, var(--bg) 0%, color-mix(in srgb, var(--bg) 82%, transparent) 18%, color-mix(in srgb, var(--bg) 20%, transparent) 50%, transparent 100%)' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'rgba(20,15,10,0.12)' }} />
       </div>
 
@@ -59,7 +59,7 @@ export function HeroSection() {
           right: 'clamp(20px, 5vw, 80px)',
           zIndex: 10,
           opacity: 0,
-          color: '#A8998A',
+          color: 'var(--text-dim)',
         }}
       >
         Est. 2006 — Belgrade, Serbia
@@ -69,7 +69,7 @@ export function HeroSection() {
       <div style={{ position: 'relative', zIndex: 10, paddingLeft: 'clamp(20px, 5vw, 80px)', paddingRight: 'clamp(20px, 5vw, 80px)' }}>
         <h1
           className="display-xl"
-          style={{ marginBottom: '24px', maxWidth: '900px', color: '#1C1814' }}
+          style={{ marginBottom: '24px', maxWidth: '900px' }}
           aria-label="Spaces Built to Last Generations."
         >
           <span ref={line1Ref} style={{ display: 'block', opacity: 0 }}>Spaces Built</span>
@@ -89,8 +89,8 @@ export function HeroSection() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '12px',
-              background: '#7A8C68',
-              color: '#ffffff',
+              background: 'var(--accent)',
+              color: 'var(--bg)',
               padding: '16px 28px',
               fontSize: '11px',
               fontWeight: 600,
@@ -100,8 +100,8 @@ export function HeroSection() {
               fontFamily: 'var(--font-inter)',
               transition: 'background 0.3s',
             }}
-            onMouseEnter={e => (e.currentTarget.style.background = '#5E6E4E')}
-            onMouseLeave={e => (e.currentTarget.style.background = '#7A8C68')}
+            onMouseEnter={e => (e.currentTarget.style.background = 'var(--accent-hover)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'var(--accent)')}
           >
             Start a project
             <span aria-hidden="true">&#8594;</span>
@@ -113,13 +113,13 @@ export function HeroSection() {
               fontWeight: 500,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: '#5A4E40',
+              color: 'var(--text-muted)',
               textDecoration: 'none',
               fontFamily: 'var(--font-inter)',
               transition: 'color 0.3s',
             }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#7A8C68')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#5A4E40')}
+            onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
+            onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-muted)')}
           >
             View work
           </Link>
@@ -128,8 +128,8 @@ export function HeroSection() {
 
       {/* Scroll indicator — hidden on mobile */}
       <div className="hidden md:flex" style={{ position: 'absolute', bottom: '32px', right: '32px', zIndex: 10, flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-        <span className="label" style={{ color: '#A8998A', writingMode: 'vertical-rl' }}>Scroll</span>
-        <div style={{ width: '1px', height: '64px', background: 'linear-gradient(to bottom, #D4C8B4, transparent)' }} />
+        <span className="label" style={{ color: 'var(--text-dim)', writingMode: 'vertical-rl' }}>Scroll</span>
+        <div style={{ width: '1px', height: '64px', background: 'linear-gradient(to bottom, var(--border), transparent)' }} />
       </div>
     </section>
   )

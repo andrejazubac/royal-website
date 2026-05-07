@@ -29,7 +29,8 @@ export function ProjectLightbox({ images, projectTitle }: Props) {
             <button
               key={img._key}
               onClick={() => setIndex(i)}
-              className="group relative aspect-[4/3] overflow-hidden bg-[#161410]"
+              className="group relative aspect-[4/3] overflow-hidden"
+              style={{ background: 'var(--bg-surface)' }}
             >
               <Image
                 src={src}
@@ -39,8 +40,8 @@ export function ProjectLightbox({ images, projectTitle }: Props) {
                 sizes="(max-width: 768px) 50vw, 33vw"
                 loading={i < 6 ? 'eager' : 'lazy'}
               />
-              <div className="absolute inset-0 bg-[#0E0D0B]/0 group-hover:bg-[#0E0D0B]/30 transition-all duration-300 flex items-center justify-center">
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 label text-[#F0EBE0]">
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all duration-300 flex items-center justify-center">
+                <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 label text-white">
                   View
                 </span>
               </div>
@@ -55,7 +56,7 @@ export function ProjectLightbox({ images, projectTitle }: Props) {
         close={() => setIndex(-1)}
         slides={slides}
         styles={{
-          container: { backgroundColor: '#0E0D0BF0' },
+          container: { backgroundColor: 'rgba(0,0,0,0.94)' },
         }}
       />
     </>

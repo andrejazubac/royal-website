@@ -17,12 +17,14 @@ export function CustomCursor() {
       gsap.to(follower, { x: e.clientX, y: e.clientY, duration: 0.35, ease: 'power2.out' })
     }
 
+    const getAccent = () => getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+
     const onEnterLink = () => {
-      gsap.to(follower, { scale: 2.5, borderColor: '#C9A96E', duration: 0.3 })
+      gsap.to(follower, { scale: 2.5, borderColor: getAccent(), duration: 0.3 })
     }
 
     const onLeaveLink = () => {
-      gsap.to(follower, { scale: 1, borderColor: '#F0EBE044', duration: 0.3 })
+      gsap.to(follower, { scale: 1, borderColor: 'rgba(128,128,128,0.27)', duration: 0.3 })
     }
 
     window.addEventListener('mousemove', onMove)
@@ -51,7 +53,8 @@ export function CustomCursor() {
       />
       <div
         ref={followerRef}
-        className="pointer-events-none fixed top-0 left-0 z-[9998] h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#F0EBE044]"
+        className="pointer-events-none fixed top-0 left-0 z-[9998] h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border"
+        style={{ borderColor: 'rgba(128,128,128,0.27)' }}
         aria-hidden="true"
       />
     </>

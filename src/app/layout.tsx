@@ -3,6 +3,7 @@ import { Playfair_Display, Inter } from 'next/font/google'
 import './globals.css'
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider'
 import { CustomCursor } from '@/components/layout/CustomCursor'
+import { ThemeProvider } from '@/components/layout/ThemeProvider'
 
 const playfair = Playfair_Display({
   variable: '--font-playfair',
@@ -36,10 +37,12 @@ export default function RootLayout({
       className={`${playfair.variable} ${inter.variable}`}
     >
       <body>
-        <SmoothScrollProvider>
-          <CustomCursor />
-          {children}
-        </SmoothScrollProvider>
+        <ThemeProvider>
+          <SmoothScrollProvider>
+            <CustomCursor />
+            {children}
+          </SmoothScrollProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

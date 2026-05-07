@@ -13,7 +13,7 @@ export function IdentitySection() {
         </div>
 
         <div className="lg:col-span-8 space-y-8">
-          <p className="display-md text-[#1C1814] leading-tight" data-reveal>
+          <p className="display-md leading-tight" style={{ color: 'var(--text)' }} data-reveal>
             We are not a construction company.
           </p>
 
@@ -24,19 +24,19 @@ export function IdentitySection() {
 
           <p className="body-lg max-w-xl" data-reveal>
             Every project begins with one question:
-            <em className="text-[#1C1814] not-italic"> &ldquo;What should this space feel like in 30 years?&rdquo;</em>
+            <em className="not-italic" style={{ color: 'var(--text)' }}> &ldquo;What should this space feel like in 30 years?&rdquo;</em>
           </p>
 
           <hr className="hr-gold max-w-xs" data-reveal />
 
           <div className="flex items-center gap-8 pt-2" data-reveal>
             <div>
-              <p className="text-[#1C1814] text-3xl font-light" style={{ fontFamily: 'var(--font-playfair)' }}>18+</p>
+              <p className="text-3xl font-light" style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}>18+</p>
               <p className="label mt-1">Years active</p>
             </div>
-            <div className="w-px h-10 bg-[#D4C8B4]" />
+            <div className="w-px h-10" style={{ background: 'var(--border)' }} />
             <div>
-              <p className="text-[#1C1814] text-3xl font-light" style={{ fontFamily: 'var(--font-playfair)' }}>127</p>
+              <p className="text-3xl font-light" style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}>127</p>
               <p className="label mt-1">Projects built</p>
             </div>
           </div>

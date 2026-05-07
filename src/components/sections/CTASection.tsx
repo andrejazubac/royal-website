@@ -14,10 +14,10 @@ export function CTASection() {
           {/* Left */}
           <div>
             <span className="label" data-reveal style={{ display: 'block', marginBottom: '24px' }}>07 — Start a project</span>
-            <h2 className="display-xl" data-reveal style={{ color: '#1C1814' }}>
+            <h2 className="display-xl" data-reveal>
               Your next space
               <br />
-              <span style={{ color: '#7A8C68' }}>starts with</span>
+              <span style={{ color: 'var(--accent)' }}>starts with</span>
               <br />
               one call.
             </h2>
@@ -25,7 +25,7 @@ export function CTASection() {
 
           {/* Right */}
           <div data-reveal style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            <p style={{ color: '#5A4E40', fontSize: '18px', lineHeight: '1.7' }}>
+            <p style={{ color: 'var(--text-muted)', fontSize: '18px', lineHeight: '1.7' }}>
               We take on a limited number of projects per year to ensure every
               client receives our full attention.
             </p>
@@ -38,8 +38,8 @@ export function CTASection() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   width: '100%',
-                  background: '#7A8C68',
-                  color: '#ffffff',
+                  background: 'var(--accent)',
+                  color: 'var(--bg)',
                   padding: '24px 32px',
                   fontSize: '12px',
                   fontWeight: 600,
@@ -49,16 +49,16 @@ export function CTASection() {
                   fontFamily: 'var(--font-inter)',
                   transition: 'background 0.3s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#5E6E4E')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#7A8C68')}
+                onMouseEnter={e => (e.currentTarget.style.background = 'var(--accent-hover)')}
+                onMouseLeave={e => (e.currentTarget.style.background = 'var(--accent)')}
               >
                 <span>Request a consultation</span>
                 <span style={{ fontSize: '22px' }} aria-hidden="true">&#8594;</span>
               </Link>
 
-              <p style={{ color: '#7A6A58', fontSize: '15px', letterSpacing: '0.02em', paddingLeft: '4px' }}>
+              <p style={{ color: 'var(--text-muted)', fontSize: '15px', letterSpacing: '0.02em', paddingLeft: '4px' }}>
                 Or call us:{' '}
-                <span style={{ color: '#7A8C68', fontWeight: 500 }}>+381 XX XXX XXXX</span>
+                <span style={{ color: 'var(--accent)', fontWeight: 500 }}>+381 XX XXX XXXX</span>
               </p>
             </div>
           </div>

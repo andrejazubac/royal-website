@@ -23,9 +23,9 @@ export function Button({
   const base = 'inline-flex items-center gap-2 font-medium uppercase tracking-widest transition-all duration-300'
 
   const variants = {
-    primary: 'bg-[#C9A96E] text-[#0E0D0B] hover:bg-[#A68A56]',
-    ghost:   'border border-[#2A2520] text-[#F0EBE0] hover:border-[#C9A96E] hover:text-[#C9A96E]',
-    text:    'text-[#C9A96E] hover:text-[#F0EBE0] underline-offset-4 hover:underline',
+    primary: 'bg-[var(--accent)] text-[var(--bg)] hover:bg-[var(--accent-hover)]',
+    ghost:   'border border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+    text:    'text-[var(--accent)] hover:text-[var(--text)] underline-offset-4 hover:underline',
   }
 
   const sizes = {

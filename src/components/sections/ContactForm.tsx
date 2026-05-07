@@ -4,7 +4,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useState } from 'react'
-import { cn } from '@/lib/utils'
 
 const schema = z.object({
   name:    z.string().min(2, 'Name is required'),
@@ -36,16 +35,16 @@ const labelStyle: React.CSSProperties = {
   fontWeight: 600,
   letterSpacing: '0.14em',
   textTransform: 'uppercase',
-  color: '#C9A96E',
+  color: 'var(--accent)',
 }
 
 const inputStyle: React.CSSProperties = {
   width: '100%',
-  background: '#161410',
-  border: '1px solid #3A3530',
+  background: 'var(--input-bg)',
+  border: '1px solid var(--border-mid)',
   padding: '18px 20px',
   fontSize: '16px',
-  color: '#F0EBE0',
+  color: 'var(--text)',
   outline: 'none',
   borderRadius: 0,
   fontFamily: 'var(--font-inter)',
@@ -81,16 +80,16 @@ export function ContactForm() {
 
   if (status === 'sent') {
     return (
-      <div style={{ padding: '60px', border: '1px solid #2A2520', textAlign: 'center' }}>
-        <p className="display-md text-[#C9A96E]" style={{ marginBottom: '16px' }}>Thank you.</p>
-        <p style={{ color: '#F0EBE0', fontSize: '18px' }}>We&apos;ll be in touch within 24 hours.</p>
+      <div style={{ padding: '60px', border: '1px solid var(--border)', textAlign: 'center' }}>
+        <p className="display-md" style={{ color: 'var(--accent)', marginBottom: '16px' }}>Thank you.</p>
+        <p style={{ color: 'var(--text)', fontSize: '18px' }}>We&apos;ll be in touch within 24 hours.</p>
       </div>
     )
   }
 
   const getInputStyle = (name: string, hasError: boolean): React.CSSProperties => ({
     ...inputStyle,
-    borderColor: hasError ? '#ef4444' : focused === name ? '#C9A96E' : '#3A3530',
+    borderColor: hasError ? '#ef4444' : focused === name ? 'var(--accent)' : 'var(--border-mid)',
   })
 
   return (
@@ -99,7 +98,7 @@ export function ContactForm() {
       {/* Row 1 */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
         <div style={field}>
-          <label style={labelStyle}>Full name <span style={{ color: '#C9A96E' }}>*</span></label>
+          <label style={labelStyle}>Full name <span style={{ color: 'var(--accent)' }}>*</span></label>
           <input
             {...register('name')}
             placeholder="John Smith"
@@ -111,7 +110,7 @@ export function ContactForm() {
         </div>
 
         <div style={field}>
-          <label style={labelStyle}>Email address <span style={{ color: '#C9A96E' }}>*</span></label>
+          <label style={labelStyle}>Email address <span style={{ color: 'var(--accent)' }}>*</span></label>
           <input
             {...register('email')}
             type="email"
@@ -139,16 +138,16 @@ export function ContactForm() {
         </div>
 
         <div style={field}>
-          <label style={labelStyle}>Service needed <span style={{ color: '#C9A96E' }}>*</span></label>
+          <label style={labelStyle}>Service needed <span style={{ color: 'var(--accent)' }}>*</span></label>
           <select
             {...register('service')}
             style={{ ...getInputStyle('service', !!errors.service), cursor: 'pointer' }}
             onFocus={() => setFocused('service')}
             onBlur={() => setFocused(null)}
           >
-            <option value="" style={{ background: '#161410', color: '#6B6560' }}>Select a service</option>
+            <option value="" style={{ background: 'var(--input-bg)', color: 'var(--text-dim)' }}>Select a service</option>
             {services.map((s) => (
-              <option key={s} value={s} style={{ background: '#161410', color: '#F0EBE0' }}>{s}</option>
+              <option key={s} value={s} style={{ background: 'var(--input-bg)', color: 'var(--text)' }}>{s}</option>
             ))}
           </select>
           {errors.service && <span style={{ color: '#ef4444', fontSize: '12px' }}>{errors.service.message}</span>}
@@ -157,7 +156,7 @@ export function ContactForm() {
 
       {/* Row 3 — message */}
       <div style={field}>
-        <label style={labelStyle}>Tell us about your project <span style={{ color: '#C9A96E' }}>*</span></label>
+        <label style={labelStyle}>Tell us about your project <span style={{ color: 'var(--accent)' }}>*</span></label>
         <textarea
           {...register('message')}
           placeholder="Describe your project — type, location, timeline, budget range..."
@@ -187,8 +186,8 @@ export function ContactForm() {
             justifyContent: 'space-between',
             width: '100%',
             maxWidth: '420px',
-            background: status === 'sending' ? '#A68A56' : '#C9A96E',
-            color: '#0E0D0B',
+            background: status === 'sending' ? 'var(--accent-hover)' : 'var(--accent)',
+            color: 'var(--bg)',
             padding: '22px 32px',
             fontSize: '13px',
             fontWeight: 600,
