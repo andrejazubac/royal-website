@@ -24,7 +24,7 @@ export function CustomCursor() {
     }
 
     const onLeaveLink = () => {
-      gsap.to(follower, { scale: 1, borderColor: 'rgba(128,128,128,0.27)', duration: 0.3 })
+      gsap.to(follower, { scale: 1, borderColor: getAccent(), duration: 0.3 })
     }
 
     window.addEventListener('mousemove', onMove)
@@ -53,8 +53,8 @@ export function CustomCursor() {
       />
       <div
         ref={followerRef}
-        className="pointer-events-none fixed top-0 left-0 z-[9998] h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border"
-        style={{ borderColor: 'rgba(128,128,128,0.27)' }}
+        className="pointer-events-none fixed top-0 left-0 z-[9998] h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full"
+        style={{ border: '1.5px solid var(--accent)' }}
         aria-hidden="true"
       />
     </>
