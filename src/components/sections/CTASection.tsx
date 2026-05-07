@@ -9,24 +9,23 @@ export function CTASection() {
   return (
     <section ref={ref} className="px-container" style={{ paddingTop: 'clamp(80px,10vw,160px)', paddingBottom: 'clamp(80px,10vw,160px)' }}>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '64px' }}>
-
         <div className="lg:grid" style={{ display: 'grid', gridTemplateColumns: '7fr 5fr', gap: '80px', alignItems: 'end' }}>
 
-          {/* Left — big headline */}
+          {/* Left */}
           <div>
             <span className="label" data-reveal style={{ display: 'block', marginBottom: '24px' }}>07 — Start a project</span>
-            <h2 className="display-xl" data-reveal>
+            <h2 className="display-xl" data-reveal style={{ color: '#1C1814' }}>
               Your next space
               <br />
-              <span style={{ color: '#C9A96E' }}>starts with</span>
+              <span style={{ color: '#7A8C68' }}>starts with</span>
               <br />
               one call.
             </h2>
           </div>
 
-          {/* Right — copy + CTA */}
+          {/* Right */}
           <div data-reveal style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
-            <p style={{ color: '#F0EBE0', fontSize: '18px', lineHeight: '1.7' }}>
+            <p style={{ color: '#5A4E40', fontSize: '18px', lineHeight: '1.7' }}>
               We take on a limited number of projects per year to ensure every
               client receives our full attention.
             </p>
@@ -39,8 +38,8 @@ export function CTASection() {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   width: '100%',
-                  background: '#C9A96E',
-                  color: '#0E0D0B',
+                  background: '#7A8C68',
+                  color: '#ffffff',
                   padding: '24px 32px',
                   fontSize: '12px',
                   fontWeight: 600,
@@ -50,22 +49,21 @@ export function CTASection() {
                   fontFamily: 'var(--font-inter)',
                   transition: 'background 0.3s',
                 }}
-                onMouseEnter={e => (e.currentTarget.style.background = '#F0EBE0')}
-                onMouseLeave={e => (e.currentTarget.style.background = '#C9A96E')}
+                onMouseEnter={e => (e.currentTarget.style.background = '#5E6E4E')}
+                onMouseLeave={e => (e.currentTarget.style.background = '#7A8C68')}
               >
                 <span>Request a consultation</span>
                 <span style={{ fontSize: '22px' }} aria-hidden="true">&#8594;</span>
               </Link>
 
-              <p style={{ color: '#F0EBE0', fontSize: '15px', letterSpacing: '0.02em', paddingLeft: '4px' }}>
+              <p style={{ color: '#7A6A58', fontSize: '15px', letterSpacing: '0.02em', paddingLeft: '4px' }}>
                 Or call us:{' '}
-                <span style={{ color: '#C9A96E', fontWeight: 500 }}>+381 XX XXX XXXX</span>
-                {/* [REPLACE] with actual phone */}
+                <span style={{ color: '#7A8C68', fontWeight: 500 }}>+381 XX XXX XXXX</span>
               </p>
             </div>
           </div>
-        </div>
 
+        </div>
       </div>
 
       <hr className="hr-gold" style={{ marginTop: '80px' }} />

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
@@ -17,7 +17,6 @@ export function StatsSection() {
 
   useEffect(() => {
     if (!sectionRef.current) return
-
     const ctx = gsap.context(() => {
       stats.forEach((stat, i) => {
         const el = sectionRef.current!.querySelector(`[data-count="${i}"]`)
@@ -28,46 +27,35 @@ export function StatsSection() {
           duration: 2,
           ease: 'power2.out',
           scrollTrigger: { trigger: el, start: 'top 80%', once: true },
-          onUpdate() {
-            el.textContent = Math.round(obj.value) + stat.suffix
-          },
+          onUpdate() { el.textContent = Math.round(obj.value) + stat.suffix },
         })
       })
-
       gsap.fromTo(
         sectionRef.current!.querySelectorAll('[data-reveal]'),
         { opacity: 0, y: 30 },
-        {
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true },
-        }
+        { opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power2.out',
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 85%', once: true } }
       )
     }, sectionRef)
-
     return () => ctx.revert()
   }, [])
 
   return (
     <section
       ref={sectionRef}
-      className="px-container py-section bg-[#161410] border-y border-[#2A2520]"
+      className="px-container py-section bg-[#EDE6D8] border-y border-[#D4C8B4]"
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">
         {stats.map((stat, i) => (
           <div
             key={i}
-            className="flex flex-col gap-3 md:border-r md:border-[#2A2520] last:border-0 md:px-12 first:pl-0"
+            className="flex flex-col gap-3 md:border-r md:border-[#D4C8B4] last:border-0 md:px-12 first:pl-0"
             data-reveal
           >
             <span
               data-count={i}
-              className="text-[#F0EBE0]"
-              style={{
-                fontFamily: 'var(--font-playfair)',
-                fontSize: 'clamp(52px, 6vw, 96px)',
-                fontWeight: 400,
-                lineHeight: 1,
-              }}
+              className="text-[#1C1814]"
+              style={{ fontFamily: 'var(--font-playfair)', fontSize: 'clamp(52px, 6vw, 96px)', fontWeight: 400, lineHeight: 1 }}
             >
               0{stat.suffix}
             </span>

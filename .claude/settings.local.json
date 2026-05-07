@@ -25,7 +25,9 @@
       "Bash(git branch *)",
       "Bash(git push *)",
       "Bash(magick --version)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(git rm *)",
+      "Bash(git checkout *)"
     ]
   }
 }

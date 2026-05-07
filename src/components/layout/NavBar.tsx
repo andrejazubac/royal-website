@@ -38,7 +38,7 @@ export function NavBar() {
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-500',
         solid
-          ? 'bg-[#0E0D0B]/96 backdrop-blur-md border-b border-[#2A2520]'
+          ? 'bg-[#F5F0E8]/96 backdrop-blur-md border-b border-[#D4C8B4]'
           : 'bg-transparent'
       )}
     >
@@ -61,7 +61,7 @@ export function NavBar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium uppercase tracking-widest text-[#F0EBE0] hover:text-[#C9A96E] transition-colors duration-300"
+                className="text-sm font-medium uppercase tracking-widest text-[#1C1814] hover:text-[#7A8C68] transition-colors duration-300"
               >
                 {link.label}
               </Link>
@@ -72,7 +72,7 @@ export function NavBar() {
         {/* CTA */}
         <Link
           href="/contact"
-          className="hidden md:inline-flex items-center gap-2 border border-[#C9A96E]/40 px-6 py-3 text-sm font-medium uppercase tracking-widest text-[#C9A96E] hover:bg-[#C9A96E] hover:text-[#0E0D0B] hover:border-[#C9A96E] transition-all duration-300"
+          className="hidden md:inline-flex items-center gap-2 border border-[#7A8C68]/50 px-6 py-3 text-sm font-medium uppercase tracking-widest text-[#7A8C68] hover:bg-[#7A8C68] hover:text-white hover:border-[#7A8C68] transition-all duration-300"
         >
           Start a project
         </Link>
@@ -83,21 +83,21 @@ export function NavBar() {
           className="md:hidden flex flex-col justify-center gap-[6px] w-10 h-10"
           aria-label="Toggle menu"
         >
-          <span className={cn('block h-[1.5px] w-7 bg-[#F0EBE0] transition-all duration-300 origin-center', open && 'translate-y-[8px] rotate-45')} />
-          <span className={cn('block h-[1.5px] w-7 bg-[#F0EBE0] transition-all duration-300', open && 'opacity-0 scale-x-0')} />
-          <span className={cn('block h-[1.5px] w-7 bg-[#F0EBE0] transition-all duration-300 origin-center', open && '-translate-y-[8px] -rotate-45')} />
+          <span className={cn('block h-[1.5px] w-7 bg-[#1C1814] transition-all duration-300 origin-center', open && 'translate-y-[8px] rotate-45')} />
+          <span className={cn('block h-[1.5px] w-7 bg-[#1C1814] transition-all duration-300', open && 'opacity-0 scale-x-0')} />
+          <span className={cn('block h-[1.5px] w-7 bg-[#1C1814] transition-all duration-300 origin-center', open && '-translate-y-[8px] -rotate-45')} />
         </button>
       </nav>
 
       {/* Mobile menu */}
       {open && (
-        <div className="md:hidden absolute inset-x-0 top-full bg-[#0E0D0B] border-t border-[#2A2520] px-container pt-10 pb-12 flex flex-col gap-8">
+        <div className="md:hidden absolute inset-x-0 top-full bg-[#F5F0E8] border-t border-[#D4C8B4] px-container pt-10 pb-12 flex flex-col gap-8">
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="text-3xl font-light text-[#F0EBE0] hover:text-[#C9A96E] transition-colors duration-300"
+              className="text-3xl font-light text-[#1C1814] hover:text-[#7A8C68] transition-colors duration-300"
               style={{ fontFamily: 'var(--font-playfair)' }}
             >
               {link.label}
@@ -106,7 +106,7 @@ export function NavBar() {
           <Link
             href="/contact"
             onClick={() => setOpen(false)}
-            className="mt-4 inline-flex items-center gap-2 bg-[#C9A96E] text-[#0E0D0B] px-6 py-4 text-sm font-medium uppercase tracking-widest w-fit"
+            className="mt-4 inline-flex items-center gap-2 bg-[#7A8C68] text-white px-6 py-4 text-sm font-medium uppercase tracking-widest w-fit"
           >
             Start a project
           </Link>

@@ -4,30 +4,10 @@ import { useScrollReveal } from '@/hooks/useScrollReveal'
 import type { ProcessStep } from '@/types'
 
 const steps: ProcessStep[] = [
-  {
-    number: '01',
-    title: 'Consultation',
-    description:
-      'We study your site, your needs, and your vision before a single line is drawn.',
-  },
-  {
-    number: '02',
-    title: 'Architectural Brief',
-    description:
-      'Our team produces a precision build document — materials, timeline, structural plan.',
-  },
-  {
-    number: '03',
-    title: 'Construction',
-    description:
-      'On-site management by senior project leads. Weekly client reporting. Zero surprises.',
-  },
-  {
-    number: '04',
-    title: 'Delivery',
-    description:
-      'We hand over a finished space — not a construction site that needs finishing.',
-  },
+  { number: '01', title: 'Consultation',        description: 'We study your site, your needs, and your vision before a single line is drawn.' },
+  { number: '02', title: 'Architectural Brief', description: 'Our team produces a precision build document — materials, timeline, structural plan.' },
+  { number: '03', title: 'Construction',        description: 'On-site management by senior project leads. Weekly client reporting. Zero surprises.' },
+  { number: '04', title: 'Delivery',            description: 'We hand over a finished space — not a construction site that needs finishing.' },
 ]
 
 export function ProcessSection() {
@@ -41,12 +21,12 @@ export function ProcessSection() {
         {steps.map((step) => (
           <div
             key={step.number}
-            className="border-l border-[#2A2520] pl-8 pr-6 py-8 space-y-4"
+            className="border-l border-[#D4C8B4] pl-8 pr-6 py-8 space-y-4"
             data-reveal
           >
             <span className="label">{step.number}</span>
-            <h3 className="display-md text-[#F0EBE0] mt-4">{step.title}</h3>
-            <p className="text-[#C5C0BA] text-base leading-relaxed mt-3">{step.description}</p>
+            <h3 className="display-md text-[#1C1814] mt-4">{step.title}</h3>
+            <p className="text-[#7A6A58] text-base leading-relaxed mt-3">{step.description}</p>
           </div>
         ))}
       </div>

@@ -8,7 +8,7 @@ export function TestimonialsSection() {
   return (
     <section
       ref={ref}
-      className="px-container py-section bg-[#161410] border-y border-[#2A2520]"
+      className="px-container py-section bg-[#EDE6D8] border-y border-[#D4C8B4]"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         <div className="lg:col-span-3">
@@ -17,7 +17,7 @@ export function TestimonialsSection() {
 
         <div className="lg:col-span-9 space-y-10">
           <p
-            className="display-lg text-[#F0EBE0]"
+            className="display-lg text-[#1C1814]"
             data-reveal
             style={{ fontStyle: 'italic' }}
           >
@@ -26,10 +26,9 @@ export function TestimonialsSection() {
           </p>
 
           <div className="flex items-center gap-6" data-reveal>
-            {/* [REPLACE] with actual client photo */}
-            <div className="w-12 h-12 rounded-full bg-[#2A2520] overflow-hidden" />
+            <div className="w-12 h-12 rounded-full bg-[#D4C8B4] overflow-hidden" />
             <div>
-              <p className="text-[#F0EBE0] text-sm font-medium">Milos Djordjevic</p>
+              <p className="text-[#1C1814] text-sm font-medium">Milos Djordjevic</p>
               <p className="label mt-0.5">Private Investor — Belgrade</p>
             </div>
           </div>
