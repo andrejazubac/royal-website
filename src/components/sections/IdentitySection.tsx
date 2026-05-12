@@ -1,127 +1,118 @@
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef } from 'react'
 import { useLanguage } from '@/components/layout/LanguageProvider'
 
-gsap.registerPlugin(ScrollTrigger)
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value))
 
 export function IdentitySection() {
   const sectionRef = useRef<HTMLElement>(null)
   const wordsRef = useRef<HTMLSpanElement[]>([])
   const proofRef = useRef<HTMLDivElement>(null)
+  const rafRef = useRef<number | null>(null)
   const { copy } = useLanguage()
   const manifesto = copy.identity.manifesto
   const proof = copy.identity.proof
 
-  useLayoutEffect(() => {
-    if (!sectionRef.current) return
+  useEffect(() => {
+    const section = sectionRef.current
+    const words = wordsRef.current.filter(Boolean)
+    const proofNode = proofRef.current
+
+    if (!section || words.length === 0) return
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const words = wordsRef.current.filter(Boolean)
-    const section = sectionRef.current
+
+    const setVisible = () => {
+      words.forEach((word) => {
+        word.style.opacity = '1'
+        word.style.filter = 'blur(0px)'
+        word.style.transform = 'translate3d(0, 0, 0)'
+      })
+
+      if (proofNode) {
+        proofNode.style.opacity = '1'
+        proofNode.style.filter = 'blur(0px)'
+        proofNode.style.transform = 'translate3d(0, 0, 0)'
+      }
+    }
 
     if (reduceMotion) {
-      gsap.set(words, { opacity: 1, filter: 'blur(0px)', y: 0 })
-      gsap.set(proofRef.current, { opacity: 1, y: 0 })
+      setVisible()
       return
     }
 
-    const ctx = gsap.context(() => {
-      gsap.set(words, { opacity: 0.1, filter: 'blur(10px)', y: 22 })
-      gsap.set(proofRef.current, { opacity: 0, y: 34, filter: 'blur(8px)' })
+    const update = () => {
+      rafRef.current = null
 
-      const timeline = gsap.timeline({ paused: true })
+      const rect = section.getBoundingClientRect()
+      const viewport = window.innerHeight || 1
+      const scrollable = Math.max(1, rect.height - viewport)
+      const progress = clamp(-rect.top / scrollable)
+      const revealEnd = 0.92
 
-      timeline
-        .to(
-          words,
-          {
-            opacity: 1,
-            filter: 'blur(0px)',
-            y: 0,
-            stagger: 0.052,
-            duration: 1.35,
-            ease: 'none',
-          }
-        )
-        .to(
-          proofRef.current,
-          {
-            opacity: 1,
-            y: 0,
-            filter: 'blur(0px)',
-            duration: 0.38,
-            ease: 'none',
-          },
-          '-=0.08'
-        )
-        .to({}, { duration: 0.65 })
+      words.forEach((word, index) => {
+        const wordStart = (index / Math.max(1, words.length - 1)) * 0.24
+        const wordProgress = clamp((progress - wordStart) / (revealEnd - wordStart))
+        const eased = 1 - Math.pow(1 - wordProgress, 2)
+        const blur = (1 - eased) * 7
+        const y = (1 - eased) * 14
+        const opacity = 0.18 + eased * 0.82
 
-      const setProgress = (progress: number) => {
-        timeline.progress(gsap.utils.clamp(0, 1, progress))
-      }
-
-      const updateFromViewport = () => {
-        const rect = section.getBoundingClientRect()
-        const scrollDistance = Math.max(1, rect.height - window.innerHeight)
-        const progress = -rect.top / scrollDistance
-        setProgress(progress)
-      }
-
-      const trigger = ScrollTrigger.create({
-        trigger: section,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: false,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => setProgress(self.progress),
-        onRefresh: updateFromViewport,
+        word.style.opacity = opacity.toFixed(3)
+        word.style.filter = `blur(${blur.toFixed(2)}px)`
+        word.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`
       })
 
-      window.addEventListener('scroll', updateFromViewport, { passive: true })
-      window.addEventListener('resize', updateFromViewport)
-
-      const frame = requestAnimationFrame(() => {
-        ScrollTrigger.refresh()
-        updateFromViewport()
-      })
-      const timeout = window.setTimeout(() => {
-        ScrollTrigger.refresh()
-        updateFromViewport()
-      }, 350)
-
-      return () => {
-        window.removeEventListener('scroll', updateFromViewport)
-        window.removeEventListener('resize', updateFromViewport)
-        cancelAnimationFrame(frame)
-        window.clearTimeout(timeout)
-        trigger.kill()
+      if (proofNode) {
+        const proofProgress = clamp((progress - 0.82) / 0.14)
+        const proofEased = 1 - Math.pow(1 - proofProgress, 2)
+        proofNode.style.opacity = proofEased.toFixed(3)
+        proofNode.style.filter = `blur(${((1 - proofEased) * 8).toFixed(2)}px)`
+        proofNode.style.transform = `translate3d(0, ${((1 - proofEased) * 34).toFixed(2)}px, 0)`
       }
-    }, sectionRef)
+    }
 
-    return () => ctx.revert()
+    const requestUpdate = () => {
+      if (rafRef.current !== null) return
+      rafRef.current = requestAnimationFrame(update)
+    }
+
+    requestUpdate()
+    const timeout = window.setTimeout(requestUpdate, 250)
+    window.addEventListener('scroll', requestUpdate, { passive: true })
+    window.addEventListener('resize', requestUpdate)
+
+    return () => {
+      window.removeEventListener('scroll', requestUpdate)
+      window.removeEventListener('resize', requestUpdate)
+      window.clearTimeout(timeout)
+      if (rafRef.current !== null) cancelAnimationFrame(rafRef.current)
+      setVisible()
+    }
   }, [manifesto])
 
   wordsRef.current = []
 
   return (
     <section
+      className="identity-section"
       ref={sectionRef}
       aria-label="Royal brand positioning"
       style={{
         position: 'relative',
-        minHeight: '285vh',
+        height: '210vh',
         background: 'var(--bg)',
         borderTop: '1px solid var(--border)',
         borderBottom: '1px solid var(--border)',
       }}
     >
       <div
+        className="identity-sticky"
         style={{
           position: 'sticky',
           top: 0,
+          height: '100vh',
           minHeight: '100svh',
           display: 'grid',
           placeItems: 'center',
@@ -177,6 +168,9 @@ export function IdentitySection() {
                   display: 'inline-block',
                   marginRight: '0.22em',
                   color: 'var(--text)',
+                  opacity: 1,
+                  filter: 'blur(0px)',
+                  transform: 'translate3d(0, 0, 0)',
                   willChange: 'opacity, filter, transform',
                 }}
               >
@@ -193,7 +187,10 @@ export function IdentitySection() {
               gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
               gap: '12px',
               maxWidth: '920px',
-              opacity: 0,
+              opacity: 1,
+              filter: 'blur(0px)',
+              transform: 'translate3d(0, 0, 0)',
+              willChange: 'opacity, filter, transform',
             }}
           >
             {proof.map(([number, text]) => (

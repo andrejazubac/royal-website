@@ -55,7 +55,6 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   cursor: none;
-  overflow-x: clip;
   transition: background 0.4s ease, color 0.4s ease;
 }
 
@@ -158,6 +157,16 @@ section {
 * { cursor: none !important; }
 
 @media (max-width: 767px) {
+  .identity-section {
+    height: 220vh !important;
+  }
+
+  .identity-sticky {
+    height: 100svh !important;
+    min-height: 100svh !important;
+    top: 0 !important;
+  }
+
   .hero-shell {
     min-height: 100svh;
     padding: 112px 22px 22px !important;
