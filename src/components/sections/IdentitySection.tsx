@@ -116,7 +116,7 @@ export function IdentitySection() {
           minHeight: '100svh',
           display: 'grid',
           placeItems: 'center',
-          padding: 'clamp(110px, 13vh, 150px) clamp(20px, 5vw, 80px) clamp(72px, 9vh, 120px)',
+          padding: 'clamp(96px, 11vh, 128px) clamp(20px, 5vw, 80px) clamp(42px, 6vh, 84px)',
           overflow: 'hidden',
         }}
       >
@@ -138,6 +138,7 @@ export function IdentitySection() {
             zIndex: 1,
             maxWidth: 'min(1120px, 94vw)',
             textAlign: 'center',
+            maxHeight: 'calc(100svh - 150px)',
           }}
         >
           <span className="label" style={{ display: 'block', marginBottom: '28px' }}>
@@ -150,10 +151,10 @@ export function IdentitySection() {
               margin: 0,
               color: 'var(--text)',
               fontFamily: 'var(--font-inter)',
-              fontSize: 'clamp(38px, 5.1vw, 88px)',
+              fontSize: 'clamp(34px, 4.15vw, 72px)',
               fontWeight: 700,
-              lineHeight: 1.12,
-              letterSpacing: '-0.055em',
+              lineHeight: 1.06,
+              letterSpacing: '-0.048em',
               textWrap: 'balance',
             }}
           >

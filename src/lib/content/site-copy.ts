@@ -48,6 +48,13 @@ export const siteCopy = {
           copy: 'Every project is treated as a long-term architectural decision, not a quick visual upgrade.',
           location: 'Details, finishes, and site moments',
         },
+        {
+          src: '/carousel/hero-5.jpg',
+          eyebrow: 'Site Atmosphere',
+          title: 'Craft In The Final Layer',
+          copy: 'Finishes, surfaces, and site details are resolved with the same discipline as the structure beneath them.',
+          location: 'Interior finishing / Site detail',
+        },
       ],
     },
     identity: {
@@ -242,6 +249,13 @@ export const siteCopy = {
           title: 'Тихая роскошь в деталях',
           copy: 'Каждый проект мы рассматриваем как долгосрочное архитектурное решение, а не быстрый визуальный апгрейд.',
           location: 'Детали, отделка и моменты на объекте',
+        },
+        {
+          src: '/carousel/hero-5.jpg',
+          eyebrow: 'Атмосфера объекта',
+          title: 'Мастерство в финальном слое',
+          copy: 'Отделка, поверхности и детали объекта решаются с той же дисциплиной, что и конструкция под ними.',
+          location: 'Финишная отделка / Детали объекта',
         },
       ],
     },
