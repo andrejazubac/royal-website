@@ -8,41 +8,37 @@ import type { ProjectCardData } from '@/types'
 const PLACEHOLDER_PROJECTS: ProjectCardData[] = [
   {
     _id: '1',
-    title: 'The Residence, Belgrade',
-    slug: { current: 'the-residence-belgrade' },
+    title: 'The Residence, Moscow',
+    slug: { current: 'the-residence-moscow' },
     category: 'residential',
+    year: 2025,
+    location: 'Moscow, Russia',
+    // @ts-expect-error placeholder
+    coverImage: null,
+  },
+  {
+    _id: '2',
+    title: 'Private Interior, Belgrade',
+    slug: { current: 'private-interior-belgrade' },
+    category: 'interior',
     year: 2024,
     location: 'Belgrade, Serbia',
     // @ts-expect-error placeholder
     coverImage: null,
   },
   {
-    _id: '2',
-    title: 'Meridian Office Tower',
-    slug: { current: 'meridian-office-tower' },
-    category: 'commercial',
-    year: 2023,
-    location: 'Novi Sad, Serbia',
-    // @ts-expect-error placeholder
-    coverImage: null,
-  },
-  {
     _id: '3',
-    title: 'Villa Karadjordevo',
-    slug: { current: 'villa-karadjordevo' },
-    category: 'residential',
-    year: 2023,
-    location: 'Karadjordevo',
+    title: 'Commercial Fit-Out',
+    slug: { current: 'commercial-fit-out' },
+    category: 'commercial',
+    year: 2024,
+    location: 'Russia',
     // @ts-expect-error placeholder
     coverImage: null,
   },
 ]
 
-const PLACEHOLDER_IMAGES = [
-  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=75', // [REPLACE] project 1
-  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=75', // [REPLACE] project 2
-  'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=75', // [REPLACE] project 3
-]
+const PLACEHOLDER_IMAGES = ['/carousel/hero-1.jpg', '/carousel/hero-2.jpg', '/carousel/hero-3.jpg']
 
 async function getProjects(): Promise<ProjectCardData[]> {
   try {
@@ -57,52 +53,112 @@ export async function WorkSection() {
   const projects = sanityProjects.length > 0 ? sanityProjects : PLACEHOLDER_PROJECTS
 
   return (
-    <section className="px-container py-section" style={{ borderTop: '1px solid var(--border)' }}>
-      <div className="flex items-end justify-between mb-16">
-        <span className="label">05 — Selected Work</span>
+    <section className="px-container" style={{ paddingTop: 'clamp(90px,10vw,160px)', paddingBottom: 'clamp(90px,10vw,160px)', borderTop: '1px solid var(--border)' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', gap: '32px', alignItems: 'end', marginBottom: 'clamp(42px, 6vw, 76px)' }}>
+        <div>
+          <span className="label" style={{ display: 'block', marginBottom: '22px' }}>05 - Selected Work</span>
+          <h2
+            style={{
+              margin: 0,
+              color: 'var(--text)',
+              fontFamily: 'var(--font-playfair)',
+              fontSize: 'clamp(44px, 6vw, 96px)',
+              lineHeight: 0.96,
+              letterSpacing: '-0.035em',
+              fontWeight: 400,
+              maxWidth: '760px',
+            }}
+          >
+            Spaces with proof, not promises.
+          </h2>
+        </div>
         <Link
           href="/projects"
-          className="label transition-colors duration-300"
-          style={{ color: 'var(--text-dim)' }}
+          className="label"
+          style={{ color: 'var(--accent)', textDecoration: 'none', whiteSpace: 'nowrap' }}
         >
           All projects &#8594;
         </Link>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {projects.slice(0, 3).map((project, i) => {
-          const isLarge = i === 0
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 390px), 1fr))',
+          gap: 'clamp(18px, 3vw, 34px)',
+          alignItems: 'stretch',
+        }}
+      >
+        {projects.slice(0, 3).map((project, index) => {
+          const isPrimary = index === 0
           const imgSrc = project.coverImage
-            ? imageUrl(project.coverImage, { width: isLarge ? 1200 : 600, quality: 80 })
-            : PLACEHOLDER_IMAGES[i]
+            ? imageUrl(project.coverImage, { width: isPrimary ? 1400 : 900, quality: 82 })
+            : PLACEHOLDER_IMAGES[index]
 
           return (
             <Link
               key={project._id}
               href={`/projects/${project.slug.current}`}
-              className={`group block overflow-hidden ${isLarge ? 'lg:col-span-7' : 'lg:col-span-5'}`}
+              style={{
+                position: 'relative',
+                minHeight: isPrimary ? 'min(720px, 78vh)' : 'min(342px, 38vh)',
+                gridRow: isPrimary ? 'span 2' : undefined,
+                display: 'block',
+                overflow: 'hidden',
+                borderRadius: '42px',
+                border: '1px solid var(--border)',
+                background: 'var(--bg-surface)',
+                textDecoration: 'none',
+                boxShadow: '0 32px 110px rgba(0,0,0,0.13)',
+              }}
             >
-              <div className={`relative overflow-hidden ${isLarge ? 'aspect-[4/3]' : 'aspect-square'}`} style={{ background: 'var(--bg-surface)' }}>
-                <Image
-                  src={imgSrc}
-                  alt={project.title}
-                  fill
-                  className="object-cover img-premium"
-                  sizes={isLarge ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 42vw'}
-                />
-                <div className="absolute inset-0 transition-all duration-500" style={{ background: 'rgba(14,13,11,0.2)' }} />
-              </div>
-
-              <div className="mt-5 flex items-start justify-between">
+              <Image
+                src={imgSrc}
+                alt={project.title}
+                fill
+                sizes={isPrimary ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 40vw'}
+                style={{ objectFit: 'cover', transition: 'transform 0.8s ease' }}
+              />
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: 'linear-gradient(180deg, transparent 36%, rgba(0,0,0,0.72) 100%)',
+                }}
+              />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 'clamp(20px, 3vw, 40px)',
+                  right: 'clamp(20px, 3vw, 40px)',
+                  bottom: 'clamp(20px, 3vw, 40px)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: '24px',
+                  alignItems: 'end',
+                }}
+              >
                 <div>
-                  <h3 className="text-lg font-light" style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}>
+                  <p className="label" style={{ color: 'rgba(255,255,255,0.68)', marginBottom: '10px' }}>
+                    {project.category} / {project.year}
+                  </p>
+                  <h3
+                    style={{
+                      margin: 0,
+                      color: '#fff',
+                      fontFamily: 'var(--font-playfair)',
+                      fontSize: isPrimary ? 'clamp(38px, 5vw, 78px)' : 'clamp(28px, 3vw, 46px)',
+                      lineHeight: 0.98,
+                      fontWeight: 400,
+                      letterSpacing: '-0.025em',
+                    }}
+                  >
                     {project.title}
                   </h3>
-                  <p className="label mt-1" style={{ color: 'var(--text-dim)' }}>{project.location}</p>
+                  <p style={{ marginTop: '10px', color: 'rgba(255,255,255,0.72)', fontSize: '14px' }}>{project.location}</p>
                 </div>
-                <span className="label mt-1 transition-colors duration-300" style={{ color: 'var(--border)' }}>
-                  {project.year}
-                </span>
+                <span className="label" style={{ color: '#fff' }}>View</span>
               </div>
             </Link>
           )

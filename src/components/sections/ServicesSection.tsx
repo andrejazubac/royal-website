@@ -1,73 +1,188 @@
 'use client'
 
+import Image from 'next/image'
+import { useState } from 'react'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
-import type { Service } from '@/types'
 
-const services: Service[] = [
+const services = [
   {
     number: '01',
     title: 'Residential Construction',
-    description: 'Custom-built homes and villas from foundation to finish. No templates. No shortcuts.',
+    description: 'Private residences, apartments, villas, and renovations delivered with architectural control.',
+    image: '/carousel/hero-1.jpg',
   },
   {
     number: '02',
-    title: 'Interior Architecture',
-    description: 'Structural interior design — walls, materials, light, proportion. Not decoration. Architecture.',
+    title: 'Interior Design',
+    description: 'Interior concepts, material palettes, joinery, lighting, and finishing decisions with lasting restraint.',
+    image: '/carousel/hero-2.jpg',
   },
   {
     number: '03',
     title: 'Commercial Spaces',
-    description: 'Office buildings, showrooms, and hospitality venues built to project authority and precision.',
+    description: 'Retail, office, hospitality, and public-facing interiors shaped to communicate trust and status.',
+    image: '/carousel/hero-3.jpg',
   },
   {
     number: '04',
-    title: 'Project Development',
-    description: 'End-to-end development consulting for investors and land developers entering premium markets.',
+    title: 'Project Delivery',
+    description: 'Procurement, site coordination, weekly reporting, contractor control, and final handover.',
+    image: '/carousel/hero-4.jpg',
   },
 ]
 
 export function ServicesSection() {
   const ref = useScrollReveal<HTMLElement>({ stagger: 0.1 })
+  const [active, setActive] = useState(0)
 
   return (
-    <section ref={ref} id="services" className="px-container py-section" style={{ borderTop: '1px solid var(--border)' }}>
-      <span className="label mb-16 block" data-reveal>03 — Services</span>
+    <section
+      ref={ref}
+      id="services"
+      className="px-container"
+      style={{
+        paddingTop: 'clamp(90px, 10vw, 160px)',
+        paddingBottom: 'clamp(90px, 10vw, 160px)',
+        borderTop: '1px solid var(--border)',
+      }}
+    >
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+          gap: 'clamp(40px, 7vw, 96px)',
+          alignItems: 'start',
+        }}
+      >
+        <div>
+          <span className="label" data-reveal style={{ display: 'block', marginBottom: '26px' }}>
+            03 - Services
+          </span>
 
-      <div>
-        {services.map((service) => (
-          <div
-            key={service.number}
-            className="grid grid-cols-12 gap-4 py-10 group"
-            style={{ borderTop: '1px solid var(--border)' }}
+          <h2
             data-reveal
+            style={{
+              margin: 0,
+              color: 'var(--text)',
+              fontFamily: 'var(--font-playfair)',
+              fontSize: 'clamp(42px, 5.6vw, 88px)',
+              lineHeight: 0.98,
+              letterSpacing: '-0.035em',
+              fontWeight: 400,
+              maxWidth: '760px',
+            }}
           >
-            <span
-              className="col-span-1 label pt-1 transition-colors duration-300"
-              style={{ color: 'var(--border)' }}
-            >
-              {service.number}
-            </span>
+            Construction and interiors, managed as one standard.
+          </h2>
 
-            <div className="col-span-11 lg:col-span-5">
-              <h3
-                className="display-md transition-colors duration-300"
-                style={{ color: 'var(--text)' }}
+          <div style={{ marginTop: '56px', borderTop: '1px solid var(--border)' }}>
+            {services.map((service, index) => (
+              <button
+                key={service.number}
+                type="button"
+                onMouseEnter={() => setActive(index)}
+                onFocus={() => setActive(index)}
+                data-reveal
+                style={{
+                  width: '100%',
+                  display: 'grid',
+                  gridTemplateColumns: '56px 1fr auto',
+                  gap: '20px',
+                  alignItems: 'center',
+                  padding: '26px 0',
+                  border: 0,
+                  borderBottom: '1px solid var(--border)',
+                  background: 'transparent',
+                  textAlign: 'left',
+                }}
               >
-                {service.title}
-              </h3>
-            </div>
+                <span className="label" style={{ color: active === index ? 'var(--accent)' : 'var(--text-dim)' }}>
+                  {service.number}
+                </span>
 
-            <p className="col-span-11 col-start-2 lg:col-span-5 lg:col-start-auto text-base leading-relaxed mt-2 lg:mt-0 self-end" style={{ color: 'var(--text-muted)' }}>
-              {service.description}
-            </p>
+                <span>
+                  <span
+                    style={{
+                      display: 'block',
+                      color: active === index ? 'var(--accent)' : 'var(--text)',
+                      fontFamily: 'var(--font-playfair)',
+                      fontSize: 'clamp(28px, 3vw, 46px)',
+                      lineHeight: 1,
+                      transition: 'color 0.3s',
+                    }}
+                  >
+                    {service.title}
+                  </span>
+                  <span
+                    style={{
+                      display: 'block',
+                      maxWidth: '620px',
+                      marginTop: '12px',
+                      color: 'var(--text-muted)',
+                      fontSize: '15px',
+                      lineHeight: 1.65,
+                    }}
+                  >
+                    {service.description}
+                  </span>
+                </span>
 
-            <div className="col-span-1 hidden lg:flex items-end justify-end">
-              <span className="label transition-all duration-300" style={{ color: 'var(--border)' }}>
-                &#8594;
-              </span>
-            </div>
+                <span className="label" style={{ color: active === index ? 'var(--accent)' : 'var(--border)' }}>
+                  View
+                </span>
+              </button>
+            ))}
           </div>
-        ))}
+        </div>
+
+        <div
+          data-reveal
+          style={{
+            position: 'sticky',
+            top: '120px',
+            minHeight: 'min(560px, 72vh)',
+            borderRadius: '40px',
+            overflow: 'hidden',
+            border: '1px solid var(--border)',
+            boxShadow: '0 34px 120px rgba(0,0,0,0.16)',
+          }}
+        >
+          <Image
+            key={services[active].image}
+            src={services[active].image}
+            alt={`${services[active].title} by Royal`}
+            fill
+            sizes="(max-width: 1024px) 100vw, 38vw"
+            style={{
+              objectFit: 'cover',
+              filter: 'contrast(1.04) saturate(0.95)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              position: 'absolute',
+              inset: 0,
+              background: 'linear-gradient(180deg, transparent 28%, rgba(0,0,0,0.54) 100%)',
+            }}
+          />
+          <div style={{ position: 'absolute', left: 28, right: 28, bottom: 28 }}>
+            <p className="label" style={{ color: 'rgba(255,255,255,0.7)', marginBottom: 10 }}>
+              Signature capability
+            </p>
+            <p
+              style={{
+                margin: 0,
+                color: '#fff',
+                fontFamily: 'var(--font-playfair)',
+                fontSize: 'clamp(30px, 3vw, 52px)',
+                lineHeight: 1,
+              }}
+            >
+              {services[active].title}
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   )

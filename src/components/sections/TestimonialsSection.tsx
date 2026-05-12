@@ -8,29 +8,61 @@ export function TestimonialsSection() {
   return (
     <section
       ref={ref}
-      className="px-container py-section"
-      style={{ background: 'var(--bg-surface)', borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}
+      className="px-container"
+      style={{
+        paddingTop: 'clamp(84px, 9vw, 140px)',
+        paddingBottom: 'clamp(84px, 9vw, 140px)',
+        background: 'var(--bg-surface)',
+        borderTop: '1px solid var(--border)',
+        borderBottom: '1px solid var(--border)',
+      }}
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-3">
-          <span className="label" data-reveal>06 — Testimonial</span>
-        </div>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
+          gap: 'clamp(34px, 6vw, 90px)',
+          alignItems: 'start',
+        }}
+      >
+        <span className="label" data-reveal>06 - Client Standard</span>
 
-        <div className="lg:col-span-9 space-y-10">
+        <div data-reveal>
           <p
-            className="display-lg"
-            style={{ color: 'var(--text)', fontStyle: 'italic' }}
-            data-reveal
+            style={{
+              margin: 0,
+              color: 'var(--text)',
+              fontFamily: 'var(--font-playfair)',
+              fontSize: 'clamp(42px, 6vw, 96px)',
+              lineHeight: 0.98,
+              letterSpacing: '-0.035em',
+              fontStyle: 'italic',
+              maxWidth: '1050px',
+            }}
           >
-            &ldquo;Royal didn&apos;t deliver a building.
-            <br />They delivered a standard.&rdquo;
+            “Royal did not simply complete the work. They protected the standard from the first meeting to the last detail.”
           </p>
 
-          <div className="flex items-center gap-6" data-reveal>
-            <div className="w-12 h-12 rounded-full overflow-hidden" style={{ background: 'var(--border)' }} />
+          <div
+            style={{
+              marginTop: '44px',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '18px',
+            }}
+          >
+            <div
+              aria-hidden="true"
+              style={{
+                width: '54px',
+                height: '54px',
+                borderRadius: '999px',
+                background: 'linear-gradient(135deg, var(--accent), var(--border))',
+              }}
+            />
             <div>
-              <p className="text-sm font-medium" style={{ color: 'var(--text)' }}>Milos Djordjevic</p>
-              <p className="label mt-0.5">Private Investor — Belgrade</p>
+              <p style={{ margin: 0, color: 'var(--text)', fontSize: '15px', fontWeight: 700 }}>Private client</p>
+              <p className="label" style={{ marginTop: '4px' }}>Residential interior / Russia</p>
             </div>
           </div>
         </div>

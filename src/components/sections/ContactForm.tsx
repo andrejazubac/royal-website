@@ -96,7 +96,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
 
       {/* Row 1 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
         <div style={field}>
           <label style={labelStyle}>Full name <span style={{ color: 'var(--accent)' }}>*</span></label>
           <input
@@ -124,7 +124,7 @@ export function ContactForm() {
       </div>
 
       {/* Row 2 */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
         <div style={field}>
           <label style={labelStyle}>Phone number</label>
           <input

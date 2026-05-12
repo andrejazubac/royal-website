@@ -8,16 +8,23 @@ import { cn } from '@/lib/utils'
 import { useTheme } from './ThemeProvider'
 
 const links = [
+  { label: 'Work', href: '/projects' },
   { label: 'Services', href: '/#services' },
-  { label: 'Work',     href: '/projects' },
-  { label: 'Process',  href: '/#process' },
-  { label: 'Contact',  href: '/contact' },
+  { label: 'Process', href: '/#process' },
+  { label: 'Contact', href: '/contact' },
 ]
+
+const glassStyle: React.CSSProperties = {
+  background: 'rgba(255,255,255,0.18)',
+  border: '1px solid rgba(255,255,255,0.22)',
+  backdropFilter: 'blur(20px)',
+  boxShadow: '0 18px 70px rgba(0,0,0,0.18)',
+}
 
 export function NavBar() {
   const navRef = useRef<HTMLElement>(null)
   const [solid, setSolid] = useState(false)
-  const [open,  setOpen]  = useState(false)
+  const [open, setOpen] = useState(false)
   const { theme, toggle } = useTheme()
 
   useEffect(() => {
@@ -28,9 +35,10 @@ export function NavBar() {
 
   useEffect(() => {
     if (!navRef.current) return
-    gsap.fromTo(navRef.current,
-      { y: -30, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.9, delay: 0.15, ease: 'power2.out' }
+    gsap.fromTo(
+      navRef.current,
+      { y: -24, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.8, delay: 0.15, ease: 'power2.out' }
     )
   }, [])
 
@@ -38,133 +46,212 @@ export function NavBar() {
     <header
       ref={navRef}
       style={{
-        position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50,
-        transition: 'background 0.5s, border-color 0.5s',
-        background: solid ? 'color-mix(in srgb, var(--bg) 96%, transparent)' : 'transparent',
-        borderBottom: solid ? '1px solid var(--border)' : '1px solid transparent',
-        backdropFilter: solid ? 'blur(12px)' : 'none',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 50,
+        display: 'flex',
+        justifyContent: 'center',
+        pointerEvents: 'none',
+        padding: '18px clamp(16px, 4vw, 48px)',
       }}
     >
-      <nav style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '88px', paddingLeft: 'clamp(20px, 5vw, 80px)', paddingRight: 'clamp(20px, 5vw, 80px)' }}>
-
-        {/* Logo */}
-        <Link href="/" style={{ position: 'relative', zIndex: 10, flexShrink: 0 }}>
+      <nav
+        aria-label="Primary navigation"
+        style={{
+          pointerEvents: 'auto',
+          width: 'min(760px, 100%)',
+          minHeight: '60px',
+          display: 'grid',
+          gridTemplateColumns: 'auto 1fr auto',
+          alignItems: 'center',
+          gap: '12px',
+        }}
+      >
+        <Link
+          href="/"
+          aria-label="Royal home"
+          style={{
+            ...glassStyle,
+            width: '60px',
+            height: '60px',
+            borderRadius: '999px',
+            display: 'grid',
+            placeItems: 'center',
+            overflow: 'hidden',
+          }}
+        >
           <Image
             src="/logo.png"
-            alt="Royal Construction"
-            width={220}
-            height={80}
-            style={{ height: '48px', width: 'auto', objectFit: 'contain' }}
+            alt="Royal"
+            width={140}
+            height={60}
             priority
+            style={{
+              width: '46px',
+              height: '46px',
+              objectFit: 'contain',
+              filter: solid ? 'none' : 'drop-shadow(0 6px 20px rgba(0,0,0,0.28))',
+            }}
           />
         </Link>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-10">
+        <div
+          className="hidden md:flex"
+          style={{
+            ...glassStyle,
+            minHeight: '60px',
+            borderRadius: '999px',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '4px',
+            padding: '0 10px',
+          }}
+        >
           {links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                style={{
-                  fontSize: '11px', fontWeight: 500,
-                  letterSpacing: '0.12em', textTransform: 'uppercase',
-                  color: 'var(--text)', textDecoration: 'none',
-                  fontFamily: 'var(--font-inter)', transition: 'color 0.3s',
-                }}
-                onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
-                onMouseLeave={e => (e.currentTarget.style.color = 'var(--text)')}
-              >
-                {link.label}
-              </Link>
-            </li>
+            <Link
+              key={link.href}
+              href={link.href}
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                minHeight: '42px',
+                padding: '0 18px',
+                borderRadius: '999px',
+                color: '#fff',
+                textDecoration: 'none',
+                fontFamily: 'var(--font-inter)',
+                fontSize: '13px',
+                fontWeight: 700,
+                letterSpacing: '-0.01em',
+                textShadow: '0 1px 20px rgba(0,0,0,0.35)',
+                transition: 'background 0.25s, color 0.25s',
+              }}
+              onMouseEnter={(event) => {
+                event.currentTarget.style.background = 'rgba(255,255,255,0.22)'
+              }}
+              onMouseLeave={(event) => {
+                event.currentTarget.style.background = 'transparent'
+              }}
+            >
+              {link.label}
+            </Link>
           ))}
-        </ul>
-
-        <div className="hidden md:flex items-center gap-4">
-          {/* Theme toggle */}
-          <button
-            onClick={toggle}
-            aria-label="Toggle theme"
-            style={{
-              display: 'flex', alignItems: 'center', gap: '8px',
-              background: 'transparent', border: '1px solid var(--border)',
-              padding: '8px 14px', transition: 'border-color 0.3s',
-            }}
-            onMouseEnter={e => (e.currentTarget.style.borderColor = 'var(--accent)')}
-            onMouseLeave={e => (e.currentTarget.style.borderColor = 'var(--border)')}
-          >
-            <span style={{ fontSize: '14px', lineHeight: 1 }}>
-              {theme === 'dark' ? '○' : '●'}
-            </span>
-            <span style={{
-              fontFamily: 'var(--font-inter)', fontSize: '10px', fontWeight: 600,
-              letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-dim)',
-            }}>
-              {theme === 'dark' ? 'Light' : 'Dark'}
-            </span>
-          </button>
-
-          {/* CTA */}
-          <Link
-            href="/contact"
-            style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              border: '1px solid color-mix(in srgb, var(--accent) 50%, transparent)',
-              padding: '10px 22px',
-              fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em',
-              textTransform: 'uppercase', color: 'var(--accent)',
-              textDecoration: 'none', fontFamily: 'var(--font-inter)',
-              transition: 'background 0.3s, color 0.3s',
-            }}
-            onMouseEnter={e => { e.currentTarget.style.background = 'var(--accent)'; e.currentTarget.style.color = 'var(--bg)' }}
-            onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = 'var(--accent)' }}
-          >
-            Start a project
-          </Link>
         </div>
 
-        {/* Mobile burger */}
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden flex flex-col justify-center gap-[6px] w-10 h-10"
-          aria-label="Toggle menu"
-        >
-          <span className={cn('block h-[1.5px] w-7 transition-all duration-300 origin-center', open && 'translate-y-[8px] rotate-45')} style={{ background: 'var(--text)' }} />
-          <span className={cn('block h-[1.5px] w-7 transition-all duration-300', open && 'opacity-0 scale-x-0')} style={{ background: 'var(--text)' }} />
-          <span className={cn('block h-[1.5px] w-7 transition-all duration-300 origin-center', open && '-translate-y-[8px] -rotate-45')} style={{ background: 'var(--text)' }} />
-        </button>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label="Toggle theme"
+            className="hidden sm:flex"
+            style={{
+              ...glassStyle,
+              height: '46px',
+              alignItems: 'center',
+              gap: '8px',
+              borderRadius: '999px',
+              padding: '0 16px',
+              color: '#fff',
+              fontFamily: 'var(--font-inter)',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+            }}
+          >
+            <span aria-hidden="true">{theme === 'dark' ? '○' : '●'}</span>
+            {theme === 'dark' ? 'Light' : 'Dark'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            className="md:hidden"
+            aria-label="Toggle menu"
+            style={{
+              ...glassStyle,
+              width: '52px',
+              height: '52px',
+              borderRadius: '999px',
+              display: 'grid',
+              placeItems: 'center',
+              padding: 0,
+            }}
+          >
+            <span style={{ display: 'flex', width: '22px', flexDirection: 'column', gap: '5px' }}>
+              <span
+                className={cn(open && 'translate-y-[6px] rotate-45')}
+                style={{ height: '2px', width: '22px', background: '#fff', transition: 'transform 0.25s, opacity 0.25s' }}
+              />
+              <span
+                className={cn(open && 'opacity-0')}
+                style={{ height: '2px', width: '22px', background: '#fff', transition: 'transform 0.25s, opacity 0.25s' }}
+              />
+              <span
+                className={cn(open && '-translate-y-[8px] -rotate-45')}
+                style={{ height: '2px', width: '22px', background: '#fff', transition: 'transform 0.25s, opacity 0.25s' }}
+              />
+            </span>
+          </button>
+        </div>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
-        <div style={{ background: 'var(--bg)', borderTop: '1px solid var(--border)', paddingLeft: 'clamp(20px,5vw,80px)', paddingRight: 'clamp(20px,5vw,80px)', paddingTop: '40px', paddingBottom: '48px', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+        <div
+          style={{
+            ...glassStyle,
+            pointerEvents: 'auto',
+            position: 'absolute',
+            top: '88px',
+            left: '16px',
+            right: '16px',
+            borderRadius: '30px',
+            padding: '28px',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '22px',
+          }}
+        >
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              style={{ fontSize: 'clamp(28px,6vw,40px)', fontWeight: 300, color: 'var(--text)', textDecoration: 'none', fontFamily: 'var(--font-playfair)', transition: 'color 0.3s' }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--text)')}
+              style={{
+                color: '#fff',
+                textDecoration: 'none',
+                fontFamily: 'var(--font-playfair)',
+                fontSize: '36px',
+                lineHeight: 1,
+              }}
             >
               {link.label}
             </Link>
           ))}
-          <div style={{ display: 'flex', gap: '16px', alignItems: 'center', marginTop: '8px' }}>
-            <Link
-              href="/contact"
-              onClick={() => setOpen(false)}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'var(--accent)', color: 'var(--bg)', padding: '16px 24px', fontSize: '11px', fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', fontFamily: 'var(--font-inter)' }}
-            >
-              Start a project
-            </Link>
-            <button
-              onClick={toggle}
-              style={{ border: '1px solid var(--border)', padding: '15px 18px', background: 'transparent', color: 'var(--text-dim)', fontSize: '11px', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', fontFamily: 'var(--font-inter)' }}
-            >
-              {theme === 'dark' ? 'Light mode' : 'Dark mode'}
-            </button>
-          </div>
+
+          <button
+            type="button"
+            onClick={toggle}
+            style={{
+              alignSelf: 'flex-start',
+              marginTop: '8px',
+              border: '1px solid rgba(255,255,255,0.24)',
+              borderRadius: '999px',
+              background: 'rgba(255,255,255,0.16)',
+              color: '#fff',
+              padding: '14px 18px',
+              fontFamily: 'var(--font-inter)',
+              fontSize: '11px',
+              fontWeight: 700,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          </button>
         </div>
       )}
     </header>
