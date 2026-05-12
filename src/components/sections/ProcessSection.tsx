@@ -1,36 +1,17 @@
 'use client'
 
 import { useScrollReveal } from '@/hooks/useScrollReveal'
-
-const steps = [
-  {
-    number: '01',
-    title: 'Private brief',
-    description: 'We define the space, commercial goals, budget logic, and the standard the final result must hold.',
-  },
-  {
-    number: '02',
-    title: 'Material direction',
-    description: 'Finishes, proportions, lighting, joinery, and construction methods are aligned before work starts.',
-  },
-  {
-    number: '03',
-    title: 'Controlled site',
-    description: 'Senior oversight, contractor coordination, procurement tracking, and weekly reporting keep the build clean.',
-  },
-  {
-    number: '04',
-    title: 'Handover',
-    description: 'The project is delivered as a finished space, not a list of unresolved details.',
-  },
-]
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 export function ProcessSection() {
   const ref = useScrollReveal<HTMLElement>({ stagger: 0.12 })
+  const { copy } = useLanguage()
+  const steps = copy.process.steps
 
   return (
     <section ref={ref} id="process" className="px-container" style={{ paddingTop: 'clamp(90px,10vw,160px)', paddingBottom: 'clamp(90px,10vw,160px)' }}>
       <div
+        className="process-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
@@ -38,9 +19,10 @@ export function ProcessSection() {
           alignItems: 'start',
         }}
       >
-          <div data-reveal style={{ position: 'sticky', top: '130px', alignSelf: 'start' }}>
-          <span className="label" style={{ display: 'block', marginBottom: '24px' }}>04 - Process</span>
+          <div className="process-heading" data-reveal style={{ position: 'relative', top: 'auto', alignSelf: 'start' }}>
+          <span className="label" style={{ display: 'block', marginBottom: '24px' }}>{copy.process.label}</span>
           <h2
+            className="process-title"
             style={{
               margin: 0,
               color: 'var(--text)',
@@ -52,13 +34,14 @@ export function ProcessSection() {
               maxWidth: '610px',
             }}
           >
-            The experience is as controlled as the final space.
+            {copy.process.title}
           </h2>
         </div>
 
         <div style={{ display: 'grid', gap: '18px' }}>
           {steps.map((step) => (
             <article
+              className="process-card"
               key={step.number}
               data-reveal
               style={{

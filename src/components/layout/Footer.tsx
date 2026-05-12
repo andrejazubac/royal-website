@@ -2,9 +2,17 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useLanguage } from './LanguageProvider'
 
 export function Footer() {
   const year = new Date().getFullYear()
+  const { copy } = useLanguage()
+  const links = [
+    [copy.nav.work, '/projects'],
+    [copy.nav.services, '/#services'],
+    [copy.nav.process, '/#process'],
+    [copy.nav.contact, '/contact'],
+  ]
 
   return (
     <footer
@@ -42,7 +50,7 @@ export function Footer() {
               letterSpacing: '-0.035em',
             }}
           >
-            Projects built to last beyond the trend.
+            {copy.footer.title}
           </p>
         </div>
 
@@ -66,7 +74,7 @@ export function Footer() {
             whiteSpace: 'nowrap',
           }}
         >
-          Start a project &#8594;
+          {copy.footer.button} &#8594;
         </Link>
       </div>
 
@@ -80,18 +88,13 @@ export function Footer() {
         }}
       >
         <p style={{ margin: 0, color: 'var(--text-muted)', fontSize: '15px', lineHeight: 1.7 }}>
-          Construction and interior design for residential and commercial spaces in Russia and beyond.
+          {copy.footer.copy}
         </p>
 
         <div>
-          <p className="label" style={{ marginBottom: '14px' }}>Navigate</p>
+          <p className="label" style={{ marginBottom: '14px' }}>{copy.footer.navigate}</p>
           <div style={{ display: 'grid', gap: '10px' }}>
-            {[
-              ['Work', '/projects'],
-              ['Services', '/#services'],
-              ['Process', '/#process'],
-              ['Contact', '/contact'],
-            ].map(([label, href]) => (
+            {links.map(([label, href]) => (
               <Link key={href} href={href} style={{ color: 'var(--text-muted)', textDecoration: 'none', fontSize: '15px' }}>
                 {label}
               </Link>
@@ -100,7 +103,7 @@ export function Footer() {
         </div>
 
         <div>
-          <p className="label" style={{ marginBottom: '14px' }}>Contact</p>
+          <p className="label" style={{ marginBottom: '14px' }}>{copy.footer.contact}</p>
           <div style={{ display: 'grid', gap: '10px', color: 'var(--text-muted)', fontSize: '15px' }}>
             <span>contact@royal.com</span>
             <span>+381 XX XXX XXXX</span>
@@ -110,8 +113,8 @@ export function Footer() {
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '20px', marginTop: '56px', color: 'var(--text-dim)', fontSize: '13px' }}>
-        <span>&copy; {year} Royal Construction. All rights reserved.</span>
-        <span style={{ color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.16em', fontWeight: 700 }}>Built to last.</span>
+        <span>&copy; {year} Royal Construction. {copy.footer.rights}</span>
+        <span style={{ color: 'var(--accent)', textTransform: 'uppercase', letterSpacing: '0.16em', fontWeight: 700 }}>{copy.footer.built}</span>
       </div>
     </footer>
   )

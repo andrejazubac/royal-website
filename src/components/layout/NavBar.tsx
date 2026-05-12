@@ -6,13 +6,7 @@ import Image from 'next/image'
 import { gsap } from 'gsap'
 import { cn } from '@/lib/utils'
 import { useTheme } from './ThemeProvider'
-
-const links = [
-  { label: 'Work', href: '/projects' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Contact', href: '/contact' },
-]
+import { useLanguage } from './LanguageProvider'
 
 const glassStyle: React.CSSProperties = {
   background: 'rgba(255,255,255,0.18)',
@@ -26,6 +20,13 @@ export function NavBar() {
   const [solid, setSolid] = useState(false)
   const [open, setOpen] = useState(false)
   const { theme, toggle } = useTheme()
+  const { copy, toggleLocale } = useLanguage()
+  const links = [
+    { label: copy.nav.work, href: '/projects' },
+    { label: copy.nav.services, href: '/#services' },
+    { label: copy.nav.process, href: '/#process' },
+    { label: copy.nav.contact, href: '/contact' },
+  ]
 
   useEffect(() => {
     const onScroll = () => setSolid(window.scrollY > 80)
@@ -163,7 +164,29 @@ export function NavBar() {
             }}
           >
             <span aria-hidden="true">{theme === 'dark' ? '○' : '●'}</span>
-            {theme === 'dark' ? 'Light' : 'Dark'}
+            {theme === 'dark' ? copy.nav.light : copy.nav.dark}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleLocale}
+            aria-label="Toggle language"
+            style={{
+              ...glassStyle,
+              height: '46px',
+              display: 'flex',
+              alignItems: 'center',
+              borderRadius: '999px',
+              padding: '0 15px',
+              color: '#fff',
+              fontFamily: 'var(--font-inter)',
+              fontSize: '11px',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {copy.nav.language}
           </button>
 
           <button
@@ -250,7 +273,27 @@ export function NavBar() {
               textTransform: 'uppercase',
             }}
           >
-            {theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            {theme === 'dark' ? copy.nav.lightMode : copy.nav.darkMode}
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleLocale}
+            style={{
+              alignSelf: 'flex-start',
+              border: '1px solid rgba(255,255,255,0.24)',
+              borderRadius: '999px',
+              background: 'rgba(255,255,255,0.16)',
+              color: '#fff',
+              padding: '14px 18px',
+              fontFamily: 'var(--font-inter)',
+              fontSize: '11px',
+              fontWeight: 800,
+              letterSpacing: '0.08em',
+              textTransform: 'uppercase',
+            }}
+          >
+            {copy.nav.language}
           </button>
         </div>
       )}

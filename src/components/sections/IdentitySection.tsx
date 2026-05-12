@@ -3,22 +3,17 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 gsap.registerPlugin(ScrollTrigger)
-
-const manifesto =
-  'We build spaces that feel considered before they feel expensive, shaping construction and interiors through material, light, proportion, and controlled delivery.'
-
-const proof = [
-  ['01', 'Architecture-led construction'],
-  ['02', 'Interior decisions made with structure in mind'],
-  ['03', 'Controlled delivery from brief to handover'],
-]
 
 export function IdentitySection() {
   const sectionRef = useRef<HTMLElement>(null)
   const wordsRef = useRef<HTMLSpanElement[]>([])
   const proofRef = useRef<HTMLDivElement>(null)
+  const { copy } = useLanguage()
+  const manifesto = copy.identity.manifesto
+  const proof = copy.identity.proof
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -75,7 +70,7 @@ export function IdentitySection() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [manifesto])
 
   wordsRef.current = []
 
@@ -123,7 +118,7 @@ export function IdentitySection() {
           }}
         >
           <span className="label" style={{ display: 'block', marginBottom: '28px' }}>
-            02 - Identity
+            {copy.identity.label}
           </span>
 
           <h2

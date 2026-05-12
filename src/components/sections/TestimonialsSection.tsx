@@ -1,13 +1,70 @@
 'use client'
 
-import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '@/components/layout/LanguageProvider'
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function TestimonialsSection() {
-  const ref = useScrollReveal<HTMLElement>({ stagger: 0.15 })
+  const sectionRef = useRef<HTMLElement>(null)
+  const wordsRef = useRef<HTMLSpanElement[]>([])
+  const metaRef = useRef<HTMLDivElement>(null)
+  const { copy } = useLanguage()
+  const quote = copy.testimonial.quote
+
+  useEffect(() => {
+    if (!sectionRef.current) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const words = wordsRef.current.filter(Boolean)
+
+    if (reduceMotion) {
+      gsap.set(words, { opacity: 1, filter: 'blur(0px)', y: 0 })
+      gsap.set(metaRef.current, { opacity: 1, y: 0, filter: 'blur(0px)' })
+      return
+    }
+
+    const ctx = gsap.context(() => {
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 72%',
+          end: 'bottom 42%',
+          scrub: 0.45,
+        },
+      })
+
+      timeline
+        .fromTo(
+          words,
+          { opacity: 0.12, filter: 'blur(8px)', y: 16 },
+          {
+            opacity: 1,
+            filter: 'blur(0px)',
+            y: 0,
+            stagger: 0.032,
+            duration: 0.72,
+            ease: 'none',
+          }
+        )
+        .fromTo(
+          metaRef.current,
+          { opacity: 0, y: 24, filter: 'blur(8px)' },
+          { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.24, ease: 'none' },
+          '-=0.08'
+        )
+    }, sectionRef)
+
+    return () => ctx.revert()
+  }, [quote])
+
+  wordsRef.current = []
 
   return (
     <section
-      ref={ref}
+      ref={sectionRef}
       className="px-container"
       style={{
         paddingTop: 'clamp(84px, 9vw, 140px)',
@@ -25,30 +82,50 @@ export function TestimonialsSection() {
           alignItems: 'start',
         }}
       >
-        <span className="label" data-reveal>06 - Client Standard</span>
+        <span className="label">{copy.testimonial.label}</span>
 
-        <div data-reveal>
+        <div>
           <p
+            aria-label={quote}
             style={{
               margin: 0,
               color: 'var(--text)',
               fontFamily: 'var(--font-playfair)',
-              fontSize: 'clamp(42px, 6vw, 96px)',
-              lineHeight: 0.98,
-              letterSpacing: '-0.035em',
+              fontSize: 'clamp(36px, 5.1vw, 78px)',
+              lineHeight: 1.02,
+              letterSpacing: '-0.03em',
               fontStyle: 'italic',
-              maxWidth: '1050px',
+              maxWidth: '980px',
             }}
           >
-            “Royal did not simply complete the work. They protected the standard from the first meeting to the last detail.”
+            <span aria-hidden="true">“</span>
+            {quote.split(' ').map((word, index) => (
+              <span
+                key={`${word}-${index}`}
+                ref={(node) => {
+                  if (node) wordsRef.current.push(node)
+                }}
+                aria-hidden="true"
+                style={{
+                  display: 'inline-block',
+                  marginRight: '0.2em',
+                  willChange: 'opacity, filter, transform',
+                }}
+              >
+                {word}
+              </span>
+            ))}
+            <span aria-hidden="true">”</span>
           </p>
 
           <div
+            ref={metaRef}
             style={{
-              marginTop: '44px',
+              marginTop: '40px',
               display: 'flex',
               alignItems: 'center',
               gap: '18px',
+              opacity: 0,
             }}
           >
             <div
@@ -61,8 +138,12 @@ export function TestimonialsSection() {
               }}
             />
             <div>
-              <p style={{ margin: 0, color: 'var(--text)', fontSize: '15px', fontWeight: 700 }}>Private client</p>
-              <p className="label" style={{ marginTop: '4px' }}>Residential interior / Russia</p>
+              <p style={{ margin: 0, color: 'var(--text)', fontSize: '15px', fontWeight: 700 }}>
+                {copy.testimonial.client}
+              </p>
+              <p className="label" style={{ marginTop: '4px' }}>
+                {copy.testimonial.context}
+              </p>
             </div>
           </div>
         </div>

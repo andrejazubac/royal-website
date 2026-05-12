@@ -4,6 +4,7 @@ import './globals.css'
 import { SmoothScrollProvider } from '@/components/layout/SmoothScrollProvider'
 import { CustomCursor } from '@/components/layout/CustomCursor'
 import { ThemeProvider } from '@/components/layout/ThemeProvider'
+import { LanguageProvider } from '@/components/layout/LanguageProvider'
 
 const playfair = Playfair_Display({
   variable: '--font-playfair',
@@ -37,12 +38,14 @@ export default function RootLayout({
       className={`${playfair.variable} ${inter.variable}`}
     >
       <body>
-        <ThemeProvider>
-          <SmoothScrollProvider>
-            <CustomCursor />
-            {children}
-          </SmoothScrollProvider>
-        </ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>
+            <SmoothScrollProvider>
+              <CustomCursor />
+              {children}
+            </SmoothScrollProvider>
+          </ThemeProvider>
+        </LanguageProvider>
       </body>
     </html>
   )

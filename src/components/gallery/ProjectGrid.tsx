@@ -1,6 +1,7 @@
 import { sanityClient } from '@/lib/sanity/client'
 import { allProjectsQuery } from '@/lib/sanity/queries'
 import { ProjectCard } from './ProjectCard'
+import { ProjectGridEmpty } from './ProjectGridEmpty'
 import type { ProjectCardData } from '@/types'
 
 async function getProjects(): Promise<ProjectCardData[]> {
@@ -15,11 +16,7 @@ export async function ProjectGrid() {
   const projects = await getProjects()
 
   if (projects.length === 0) {
-    return (
-      <div className="py-20 text-center">
-        <p className="body-lg">Projects coming soon.</p>
-      </div>
-    )
+    return <ProjectGridEmpty />
   }
 
   return (

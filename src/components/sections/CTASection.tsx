@@ -3,13 +3,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 export function CTASection() {
   const ref = useScrollReveal<HTMLElement>({ stagger: 0.12 })
+  const { copy } = useLanguage()
 
   return (
-    <section ref={ref} className="px-container" style={{ paddingTop: 'clamp(90px,10vw,160px)', paddingBottom: 'clamp(90px,10vw,160px)' }}>
+    <section ref={ref} className="px-container cta-section" style={{ paddingTop: 'clamp(90px,10vw,160px)', paddingBottom: 'clamp(90px,10vw,160px)' }}>
       <div
+        className="cta-panel"
         data-reveal
         style={{
           position: 'relative',
@@ -39,6 +42,7 @@ export function CTASection() {
         />
 
         <div
+          className="cta-layout"
           style={{
             position: 'relative',
             zIndex: 1,
@@ -52,9 +56,10 @@ export function CTASection() {
         >
           <div>
             <span className="label" style={{ display: 'block', marginBottom: '24px', color: 'var(--accent)' }}>
-              07 - Start a project
+              {copy.cta.label}
             </span>
             <h2
+              className="cta-title"
               style={{
                 margin: 0,
                 maxWidth: '900px',
@@ -66,11 +71,12 @@ export function CTASection() {
                 fontWeight: 400,
               }}
             >
-              Your next space deserves a controlled start.
+              {copy.cta.title}
             </h2>
           </div>
 
           <div
+            className="cta-card"
             style={{
               display: 'grid',
               gap: '18px',
@@ -82,7 +88,7 @@ export function CTASection() {
             }}
           >
             <p style={{ margin: 0, color: 'color-mix(in srgb, var(--text) 82%, transparent)', fontSize: '17px', lineHeight: 1.7 }}>
-              We take on a limited number of projects so each site receives senior attention from brief to handover.
+              {copy.cta.copy}
             </p>
             <Link
               href="/contact"
@@ -103,11 +109,11 @@ export function CTASection() {
                 textTransform: 'uppercase',
               }}
             >
-              Request consultation
+              {copy.cta.button}
               <span aria-hidden="true">&#8594;</span>
             </Link>
             <p className="label" style={{ color: 'color-mix(in srgb, var(--text) 72%, transparent)' }}>
-              Or call +381 XX XXX XXXX
+              {copy.cta.phone}
             </p>
           </div>
         </div>

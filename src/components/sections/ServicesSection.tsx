@@ -3,37 +3,13 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
-
-const services = [
-  {
-    number: '01',
-    title: 'Residential Construction',
-    description: 'Private residences, apartments, villas, and renovations delivered with architectural control.',
-    image: '/carousel/hero-1.jpg',
-  },
-  {
-    number: '02',
-    title: 'Interior Design',
-    description: 'Interior concepts, material palettes, joinery, lighting, and finishing decisions with lasting restraint.',
-    image: '/carousel/hero-2.jpg',
-  },
-  {
-    number: '03',
-    title: 'Commercial Spaces',
-    description: 'Retail, office, hospitality, and public-facing interiors shaped to communicate trust and status.',
-    image: '/carousel/hero-3.jpg',
-  },
-  {
-    number: '04',
-    title: 'Project Delivery',
-    description: 'Procurement, site coordination, weekly reporting, contractor control, and final handover.',
-    image: '/carousel/hero-4.jpg',
-  },
-]
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 export function ServicesSection() {
   const ref = useScrollReveal<HTMLElement>({ stagger: 0.1 })
   const [active, setActive] = useState(0)
+  const { copy } = useLanguage()
+  const services = copy.services.items
 
   return (
     <section
@@ -47,6 +23,7 @@ export function ServicesSection() {
       }}
     >
       <div
+        className="services-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
@@ -56,10 +33,11 @@ export function ServicesSection() {
       >
         <div>
           <span className="label" data-reveal style={{ display: 'block', marginBottom: '26px' }}>
-            03 - Services
+            {copy.services.label}
           </span>
 
           <h2
+            className="services-title"
             data-reveal
             style={{
               margin: 0,
@@ -72,12 +50,13 @@ export function ServicesSection() {
               maxWidth: '760px',
             }}
           >
-            Construction and interiors, managed as one standard.
+            {copy.services.title}
           </h2>
 
           <div style={{ marginTop: '56px', borderTop: '1px solid var(--border)' }}>
             {services.map((service, index) => (
               <button
+                className="service-row"
                 key={service.number}
                 type="button"
                 onMouseEnter={() => setActive(index)}
@@ -100,8 +79,9 @@ export function ServicesSection() {
                   {service.number}
                 </span>
 
-                <span>
+                <span className="service-content">
                   <span
+                    className="service-title"
                     style={{
                       display: 'block',
                       color: active === index ? 'var(--accent)' : 'var(--text)',
@@ -114,6 +94,7 @@ export function ServicesSection() {
                     {service.title}
                   </span>
                   <span
+                    className="service-description"
                     style={{
                       display: 'block',
                       maxWidth: '620px',
@@ -127,8 +108,8 @@ export function ServicesSection() {
                   </span>
                 </span>
 
-                <span className="label" style={{ color: active === index ? 'var(--accent)' : 'var(--border)' }}>
-                  View
+                <span className="label service-action" style={{ color: active === index ? 'var(--accent)' : 'var(--border)' }}>
+                  {copy.services.view}
                 </span>
               </button>
             ))}
@@ -168,7 +149,7 @@ export function ServicesSection() {
           />
           <div style={{ position: 'absolute', left: 28, right: 28, bottom: 28 }}>
             <p className="label" style={{ color: 'rgba(255,255,255,0.7)', marginBottom: 10 }}>
-              Signature capability
+              {copy.services.previewLabel}
             </p>
             <p
               style={{

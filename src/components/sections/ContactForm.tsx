@@ -1,27 +1,10 @@
 'use client'
 
+import { useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { useState } from 'react'
-
-const schema = z.object({
-  name:    z.string().min(2, 'Name is required'),
-  email:   z.string().email('Valid email required'),
-  phone:   z.string().optional(),
-  service: z.string().min(1, 'Please select a service'),
-  message: z.string().min(10, 'Tell us more about your project'),
-})
-
-type FormData = z.infer<typeof schema>
-
-const services = [
-  'Residential Construction',
-  'Interior Architecture',
-  'Commercial Spaces',
-  'Project Development',
-  'Other',
-]
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 const field: React.CSSProperties = {
   display: 'flex',
@@ -54,6 +37,21 @@ const inputStyle: React.CSSProperties = {
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const [focused, setFocused] = useState<string | null>(null)
+  const { copy } = useLanguage()
+
+  const schema = useMemo(
+    () =>
+      z.object({
+        name: z.string().min(2, copy.form.validation.name),
+        email: z.string().email(copy.form.validation.email),
+        phone: z.string().optional(),
+        service: z.string().min(1, copy.form.validation.service),
+        message: z.string().min(10, copy.form.validation.message),
+      }),
+    [copy.form.validation]
+  )
+
+  type FormData = z.infer<typeof schema>
 
   const {
     register,
@@ -81,8 +79,10 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div style={{ padding: '60px', border: '1px solid var(--border)', textAlign: 'center' }}>
-        <p className="display-md" style={{ color: 'var(--accent)', marginBottom: '16px' }}>Thank you.</p>
-        <p style={{ color: 'var(--text)', fontSize: '18px' }}>We&apos;ll be in touch within 24 hours.</p>
+        <p className="display-md" style={{ color: 'var(--accent)', marginBottom: '16px' }}>
+          {copy.form.sentTitle}
+        </p>
+        <p style={{ color: 'var(--text)', fontSize: '18px' }}>{copy.form.sentCopy}</p>
       </div>
     )
   }
@@ -94,11 +94,11 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '28px' }}>
-
-      {/* Row 1 */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
         <div style={field}>
-          <label style={labelStyle}>Full name <span style={{ color: 'var(--accent)' }}>*</span></label>
+          <label style={labelStyle}>
+            {copy.form.name} <span style={{ color: 'var(--accent)' }}>*</span>
+          </label>
           <input
             {...register('name')}
             placeholder="John Smith"
@@ -110,7 +110,9 @@ export function ContactForm() {
         </div>
 
         <div style={field}>
-          <label style={labelStyle}>Email address <span style={{ color: 'var(--accent)' }}>*</span></label>
+          <label style={labelStyle}>
+            {copy.form.email} <span style={{ color: 'var(--accent)' }}>*</span>
+          </label>
           <input
             {...register('email')}
             type="email"
@@ -123,10 +125,9 @@ export function ContactForm() {
         </div>
       </div>
 
-      {/* Row 2 */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px' }}>
         <div style={field}>
-          <label style={labelStyle}>Phone number</label>
+          <label style={labelStyle}>{copy.form.phone}</label>
           <input
             {...register('phone')}
             type="tel"
@@ -138,28 +139,35 @@ export function ContactForm() {
         </div>
 
         <div style={field}>
-          <label style={labelStyle}>Service needed <span style={{ color: 'var(--accent)' }}>*</span></label>
+          <label style={labelStyle}>
+            {copy.form.service} <span style={{ color: 'var(--accent)' }}>*</span>
+          </label>
           <select
             {...register('service')}
             style={{ ...getInputStyle('service', !!errors.service), cursor: 'pointer' }}
             onFocus={() => setFocused('service')}
             onBlur={() => setFocused(null)}
           >
-            <option value="" style={{ background: 'var(--input-bg)', color: 'var(--text-dim)' }}>Select a service</option>
-            {services.map((s) => (
-              <option key={s} value={s} style={{ background: 'var(--input-bg)', color: 'var(--text)' }}>{s}</option>
+            <option value="" style={{ background: 'var(--input-bg)', color: 'var(--text-dim)' }}>
+              {copy.form.selectService}
+            </option>
+            {copy.form.services.map((service) => (
+              <option key={service} value={service} style={{ background: 'var(--input-bg)', color: 'var(--text)' }}>
+                {service}
+              </option>
             ))}
           </select>
           {errors.service && <span style={{ color: '#ef4444', fontSize: '12px' }}>{errors.service.message}</span>}
         </div>
       </div>
 
-      {/* Row 3 — message */}
       <div style={field}>
-        <label style={labelStyle}>Tell us about your project <span style={{ color: 'var(--accent)' }}>*</span></label>
+        <label style={labelStyle}>
+          {copy.form.message} <span style={{ color: 'var(--accent)' }}>*</span>
+        </label>
         <textarea
           {...register('message')}
-          placeholder="Describe your project — type, location, timeline, budget range..."
+          placeholder={copy.form.messagePlaceholder}
           rows={7}
           style={{ ...getInputStyle('message', !!errors.message), resize: 'none' }}
           onFocus={() => setFocused('message')}
@@ -168,14 +176,12 @@ export function ContactForm() {
         {errors.message && <span style={{ color: '#ef4444', fontSize: '12px' }}>{errors.message.message}</span>}
       </div>
 
-      {/* Error banner */}
       {status === 'error' && (
         <div style={{ border: '1px solid #ef444433', background: '#ef44440a', padding: '16px 20px' }}>
-          <p style={{ color: '#ef4444', fontSize: '14px' }}>Something went wrong. Please try again.</p>
+          <p style={{ color: '#ef4444', fontSize: '14px' }}>{copy.form.error}</p>
         </div>
       )}
 
-      {/* Submit */}
       <div style={{ paddingTop: '8px' }}>
         <button
           type="submit"
@@ -199,11 +205,12 @@ export function ContactForm() {
             fontFamily: 'var(--font-inter)',
           }}
         >
-          <span>{status === 'sending' ? 'Sending...' : 'Send message'}</span>
-          <span style={{ fontSize: '20px' }} aria-hidden="true">&#8594;</span>
+          <span>{status === 'sending' ? copy.form.sending : copy.form.send}</span>
+          <span style={{ fontSize: '20px' }} aria-hidden="true">
+            &#8594;
+          </span>
         </button>
       </div>
-
     </form>
   )
 }

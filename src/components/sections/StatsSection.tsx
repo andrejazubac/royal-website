@@ -4,17 +4,14 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const stats = [
-  { value: 127, suffix: '', label: 'projects completed' },
-  { value: 18, suffix: '+', label: 'years on site' },
-  { value: 100, suffix: '%', label: 'senior-led delivery' },
-]
-
 export function StatsSection() {
   const sectionRef = useRef<HTMLElement>(null)
+  const { copy } = useLanguage()
+  const stats = copy.stats.items
 
   useEffect(() => {
     if (!sectionRef.current) return
@@ -51,7 +48,7 @@ export function StatsSection() {
     }, sectionRef)
 
     return () => ctx.revert()
-  }, [])
+  }, [stats])
 
   return (
     <section ref={sectionRef} className="px-container" style={{ paddingTop: 'clamp(60px, 7vw, 110px)', paddingBottom: 'clamp(60px, 7vw, 110px)' }}>
@@ -97,7 +94,7 @@ export function StatsSection() {
         >
           <div data-reveal>
             <span className="label" style={{ color: 'rgba(255,255,255,0.66)', display: 'block', marginBottom: '20px' }}>
-              Proof of control
+              {copy.stats.label}
             </span>
             <h2
               style={{
@@ -111,7 +108,7 @@ export function StatsSection() {
                 maxWidth: '720px',
               }}
             >
-              Built quietly. Delivered precisely.
+              {copy.stats.title}
             </h2>
           </div>
 

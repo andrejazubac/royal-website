@@ -4,49 +4,13 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-
-type HeroSlide = {
-  src: string
-  eyebrow: string
-  title: string
-  copy: string
-  location: string
-}
-
-const slides: HeroSlide[] = [
-  {
-    src: '/carousel/hero-1.jpg',
-    eyebrow: 'Royal Construction',
-    title: 'Projects Built To Last',
-    copy: 'Construction and interior design for spaces that demand precision, permanence, and restraint.',
-    location: 'Moscow / Belgrade / Private Residences',
-  },
-  {
-    src: '/carousel/hero-2.jpg',
-    eyebrow: 'Interior Architecture',
-    title: 'Material, Light, Proportion',
-    copy: 'We shape interiors through structure, atmosphere, detailing, and a disciplined construction process.',
-    location: 'Residential and commercial interiors',
-  },
-  {
-    src: '/carousel/hero-3.jpg',
-    eyebrow: 'Built With Control',
-    title: 'From Vision To Finished Space',
-    copy: 'A senior-led process for clients who expect clarity, quality, and spaces that hold their value.',
-    location: 'Construction / Renovation / Delivery',
-  },
-  {
-    src: '/carousel/hero-4.jpg',
-    eyebrow: 'Selected Work',
-    title: 'Quiet Luxury In Detail',
-    copy: 'Every project is treated as a long-term architectural decision, not a quick visual upgrade.',
-    location: 'Details, finishes, and site moments',
-  },
-]
+import { useLanguage } from '@/components/layout/LanguageProvider'
 
 export function HeroSection() {
   const [active, setActive] = useState(0)
   const reduceMotion = useReducedMotion()
+  const { copy } = useLanguage()
+  const slides = copy.hero.slides
   const slide = slides[active]
 
   useEffect(() => {
@@ -56,13 +20,13 @@ export function HeroSection() {
     }, 6500)
 
     return () => window.clearInterval(timer)
-  }, [reduceMotion])
+  }, [reduceMotion, slides.length])
 
   const progressItems = useMemo(() => slides.map((_, index) => index), [])
 
   return (
     <section
-      aria-label="Royal Construction featured work carousel"
+      aria-label={copy.hero.aria}
       style={{
         position: 'relative',
         minHeight: '100svh',
@@ -121,6 +85,7 @@ export function HeroSection() {
       />
 
       <div
+        className="hero-shell"
         style={{
           position: 'relative',
           zIndex: 3,
@@ -139,6 +104,7 @@ export function HeroSection() {
         >
           <AnimatePresence mode="wait">
             <motion.div
+              className="hero-copy"
               key={active}
               initial={{ opacity: 0, y: reduceMotion ? 0 : 34, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -163,6 +129,7 @@ export function HeroSection() {
               </span>
 
               <h1
+                className="hero-title"
                 style={{
                   margin: 0,
                   color: '#fff',
@@ -179,6 +146,7 @@ export function HeroSection() {
               </h1>
 
               <p
+                className="hero-description"
                 style={{
                   marginTop: '24px',
                   maxWidth: '610px',
@@ -192,6 +160,7 @@ export function HeroSection() {
               </p>
 
               <div
+                className="hero-actions"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -221,7 +190,7 @@ export function HeroSection() {
                     boxShadow: '0 18px 70px rgba(0,0,0,0.22)',
                   }}
                 >
-                  Start a project
+                  {copy.hero.cta}
                   <span aria-hidden="true">&#8594;</span>
                 </Link>
 
@@ -244,7 +213,7 @@ export function HeroSection() {
                     background: 'rgba(255,255,255,0.12)',
                   }}
                 >
-                  View work
+                  {copy.hero.secondaryCta}
                 </Link>
               </div>
             </motion.div>
@@ -252,6 +221,7 @@ export function HeroSection() {
         </div>
 
         <div
+          className="hero-bottom"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr auto 1fr',
@@ -270,8 +240,9 @@ export function HeroSection() {
           </p>
 
           <div
+            className="hero-thumbs"
             role="tablist"
-            aria-label="Select hero image"
+            aria-label={copy.hero.tabs}
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -288,11 +259,13 @@ export function HeroSection() {
           >
             {progressItems.map((index) => (
               <button
+                className="hero-thumb"
                 key={slides[index].src}
+                data-active={active === index}
                 type="button"
                 role="tab"
                 aria-selected={active === index}
-                aria-label={`Show slide ${index + 1}`}
+                aria-label={`${copy.hero.showSlide} ${index + 1}`}
                 onClick={() => setActive(index)}
                 style={{
                   position: 'relative',

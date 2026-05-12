@@ -1,9 +1,10 @@
-import { NavBar }      from '@/components/layout/NavBar'
-import { Footer }      from '@/components/layout/Footer'
+import { NavBar } from '@/components/layout/NavBar'
+import { Footer } from '@/components/layout/Footer'
 import { ProjectGrid } from '@/components/gallery/ProjectGrid'
+import { ProjectsPageHeader } from '@/components/gallery/ProjectsPageHeader'
 
 export const metadata = {
-  title: 'Projects — Royal Construction',
+  title: 'Projects - Royal Construction',
   description: 'Selected residential, commercial, and interior architecture projects by Royal Construction.',
 }
 
@@ -12,14 +13,7 @@ export default function ProjectsPage() {
     <>
       <NavBar />
       <main className="min-h-screen">
-        <div className="px-container pt-40 pb-16" style={{ borderBottom: '1px solid var(--border)' }}>
-          <span className="label block mb-6">All work</span>
-          <h1 className="display-xl max-w-2xl">
-            Projects built
-            <br />
-            to last.
-          </h1>
-        </div>
+        <ProjectsPageHeader />
 
         <div className="px-container py-20">
           <ProjectGrid />
