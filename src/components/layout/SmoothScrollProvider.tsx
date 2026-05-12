@@ -16,15 +16,21 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
     lenis.on('scroll', ScrollTrigger.update)
 
-    gsap.ticker.add((time) => {
+    const raf = (time: number) => {
       lenis.raf(time * 1000)
-    })
+    }
 
+    gsap.ticker.add(raf)
     gsap.ticker.lagSmoothing(0)
 
+    const refresh = () => ScrollTrigger.refresh()
+    window.addEventListener('load', refresh)
+    requestAnimationFrame(refresh)
+
     return () => {
+      window.removeEventListener('load', refresh)
+      gsap.ticker.remove(raf)
       lenis.destroy()
-      gsap.ticker.remove((time) => lenis.raf(time * 1000))
     }
   }, [])
 

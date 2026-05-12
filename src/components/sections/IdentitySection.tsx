@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLanguage } from '@/components/layout/LanguageProvider'
@@ -15,11 +15,12 @@ export function IdentitySection() {
   const manifesto = copy.identity.manifesto
   const proof = copy.identity.proof
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!sectionRef.current) return
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const words = wordsRef.current.filter(Boolean)
+    const section = sectionRef.current
 
     if (reduceMotion) {
       gsap.set(words, { opacity: 1, filter: 'blur(0px)', y: 0 })
@@ -28,23 +29,14 @@ export function IdentitySection() {
     }
 
     const ctx = gsap.context(() => {
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.85,
-        },
-      })
+      gsap.set(words, { opacity: 0.1, filter: 'blur(10px)', y: 22 })
+      gsap.set(proofRef.current, { opacity: 0, y: 34, filter: 'blur(8px)' })
+
+      const timeline = gsap.timeline({ paused: true })
 
       timeline
-        .fromTo(
+        .to(
           words,
-          {
-            opacity: 0.1,
-            filter: 'blur(10px)',
-            y: 22,
-          },
           {
             opacity: 1,
             filter: 'blur(0px)',
@@ -54,9 +46,8 @@ export function IdentitySection() {
             ease: 'none',
           }
         )
-        .fromTo(
+        .to(
           proofRef.current,
-          { opacity: 0, y: 34, filter: 'blur(8px)' },
           {
             opacity: 1,
             y: 0,
@@ -67,6 +58,47 @@ export function IdentitySection() {
           '-=0.08'
         )
         .to({}, { duration: 0.65 })
+
+      const setProgress = (progress: number) => {
+        timeline.progress(gsap.utils.clamp(0, 1, progress))
+      }
+
+      const updateFromViewport = () => {
+        const rect = section.getBoundingClientRect()
+        const scrollDistance = Math.max(1, rect.height - window.innerHeight)
+        const progress = -rect.top / scrollDistance
+        setProgress(progress)
+      }
+
+      const trigger = ScrollTrigger.create({
+        trigger: section,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: false,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => setProgress(self.progress),
+        onRefresh: updateFromViewport,
+      })
+
+      window.addEventListener('scroll', updateFromViewport, { passive: true })
+      window.addEventListener('resize', updateFromViewport)
+
+      const frame = requestAnimationFrame(() => {
+        ScrollTrigger.refresh()
+        updateFromViewport()
+      })
+      const timeout = window.setTimeout(() => {
+        ScrollTrigger.refresh()
+        updateFromViewport()
+      }, 350)
+
+      return () => {
+        window.removeEventListener('scroll', updateFromViewport)
+        window.removeEventListener('resize', updateFromViewport)
+        cancelAnimationFrame(frame)
+        window.clearTimeout(timeout)
+        trigger.kill()
+      }
     }, sectionRef)
 
     return () => ctx.revert()
