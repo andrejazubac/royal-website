@@ -181,6 +181,7 @@ export function IdentitySection() {
           </h2>
 
           <div
+            className="identity-proof"
             ref={proofRef}
             style={{
               margin: 'clamp(42px, 6vw, 70px) auto 0',
@@ -196,6 +197,7 @@ export function IdentitySection() {
           >
             {proof.map(([number, text]) => (
               <div
+                className="identity-proof-item"
                 key={number}
                 style={{
                   display: 'grid',

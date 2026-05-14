@@ -165,7 +165,29 @@ section {
     height: 100svh !important;
     min-height: 100svh !important;
     top: 0 !important;
-    padding: 104px 20px 40px !important;
+    padding: 96px 20px 24px !important;
+    place-items: start center !important;
+  }
+
+  .identity-section h2 {
+    font-size: clamp(30px, 8.9vw, 42px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.04em !important;
+  }
+
+  .identity-proof {
+    margin-top: 28px !important;
+    gap: 10px !important;
+    grid-template-columns: 1fr !important;
+    width: 100%;
+  }
+
+  .identity-proof-item {
+    grid-template-columns: 42px 1fr !important;
+    gap: 12px !important;
+    padding: 14px 18px !important;
+    border-radius: 28px !important;
+    min-height: 64px;
   }
 
   .hero-shell {
