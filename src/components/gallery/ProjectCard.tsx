@@ -18,9 +18,13 @@ export function ProjectCard({ project, priority = false }: Props) {
   return (
     <Link
       href={`/projects/${project.slug.current}`}
-      className="group block"
+      className="group block relative p-4 rounded-[32px] border border-[var(--border)] transition-all duration-500 hover:border-[var(--accent)] hover:shadow-[0_16px_54px_rgba(0,0,0,0.08)]"
+      style={{
+        background: 'color-mix(in srgb, var(--bg-surface) 35%, transparent)',
+        backdropFilter: 'blur(10px)',
+      }}
     >
-      <div className="relative aspect-[4/5] overflow-hidden" style={{ background: 'var(--bg-surface)' }}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]" style={{ background: 'var(--bg-surface)' }}>
         <Image
           src={src}
           alt={project.title}
@@ -29,22 +33,49 @@ export function ProjectCard({ project, priority = false }: Props) {
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           priority={priority}
         />
+        {/* Floating Category Tag */}
+        <span 
+          className="absolute top-4 right-4 label px-3 py-1.5 rounded-full border text-[10px] backdrop-blur-md"
+          style={{
+            background: 'color-mix(in srgb, var(--bg) 65%, transparent)',
+            borderColor: 'var(--border)',
+            color: 'var(--accent)',
+          }}
+        >
+          {project.category}
+        </span>
       </div>
 
-      <div className="mt-4 flex items-start justify-between">
-        <div>
-          <h2
-            className="text-xl font-light transition-colors duration-300"
-            style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}
+      <div className="mt-5 px-2 pb-2">
+        <h3
+          className="text-2xl font-light tracking-tight group-hover:text-[var(--accent)] transition-colors duration-300"
+          style={{ fontFamily: 'var(--font-playfair)', color: 'var(--text)' }}
+        >
+          {project.title}
+        </h3>
+        
+        <div className="mt-4 flex items-center justify-between gap-2 flex-wrap">
+          <div 
+            className="flex items-center gap-2 px-3 py-1.5 rounded-full border text-[11px] font-medium"
+            style={{
+              background: 'color-mix(in srgb, var(--bg-surface) 80%, transparent)',
+              borderColor: 'var(--border)',
+              color: 'var(--text-muted)'
+            }}
           >
-            {project.title}
-          </h2>
-          <p className="label mt-1" style={{ color: 'var(--text-dim)' }}>{project.location}</p>
-        </div>
-        <div className="text-right shrink-0 ml-4">
-          <span className="label" style={{ color: 'var(--border)' }}>{project.year}</span>
-          <br />
-          <span className="label mt-1 capitalize" style={{ color: 'var(--accent)' }}>{project.category}</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+            <span>{project.location}</span>
+          </div>
+          <span 
+            className="label text-[11px] px-3 py-1.5 rounded-full border"
+            style={{
+              background: 'color-mix(in srgb, var(--bg-surface) 80%, transparent)',
+              borderColor: 'var(--border)',
+              color: 'var(--text-dim)'
+            }}
+          >
+            {project.year}
+          </span>
         </div>
       </div>
     </Link>

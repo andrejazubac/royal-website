@@ -66,38 +66,79 @@ export default async function ProjectPage({ params }: Props) {
             sizes="100vw"
           />
           <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--bg) 0%, transparent 60%)' }} />
-          <div className="absolute bottom-12 px-container inset-x-0">
-            <span className="label block mb-4 capitalize">{project.category} — {project.year}</span>
-            <h1 className="display-xl max-w-3xl">{project.title}</h1>
-            <p className="label mt-4" style={{ color: 'var(--text-dim)' }}>{project.location}</p>
+          <div className="absolute bottom-12 px-container inset-x-0 z-10">
+            <div className="flex items-center gap-3 flex-wrap mb-4">
+              <span 
+                className="label px-3.5 py-1.5 rounded-full border border-[var(--border)] backdrop-blur-md"
+                style={{
+                  background: 'color-mix(in srgb, var(--bg-surface) 75%, transparent)',
+                  color: 'var(--accent)',
+                }}
+              >
+                {project.category}
+              </span>
+              <span 
+                className="label px-3.5 py-1.5 rounded-full border border-[var(--border)] backdrop-blur-md"
+                style={{
+                  background: 'color-mix(in srgb, var(--bg-surface) 75%, transparent)',
+                  color: 'var(--text-muted)',
+                }}
+              >
+                {project.year}
+              </span>
+            </div>
+            <h1 className="display-xl max-w-4xl text-balance">{project.title}</h1>
+            
+            <div className="mt-6 flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+              <span className="label normal-case text-[14px]" style={{ color: 'var(--text-muted)' }}>
+                {project.location}
+              </span>
+            </div>
           </div>
         </div>
 
         {/* Info */}
-        <div className="px-container py-20 grid grid-cols-1 lg:grid-cols-12 gap-12" style={{ borderBottom: '1px solid var(--border)' }}>
-          <div className="lg:col-span-4 space-y-8">
+        <div className="px-container py-24 grid grid-cols-1 lg:grid-cols-12 gap-12" style={{ borderBottom: '1px solid var(--border)' }}>
+          <div className="lg:col-span-4 flex flex-col gap-3">
             {[
               ['Category', project.category],
               ['Year',     project.year],
               ['Location', project.location],
             ].map(([label, value]) => (
-              <div key={label as string}>
-                <p className="label">{label as string}</p>
-                <p className="mt-1 capitalize" style={{ color: 'var(--text)' }}>{String(value)}</p>
+              <div 
+                key={label as string}
+                className="flex items-center justify-between gap-4 px-6 py-4 rounded-full border border-[var(--border)]"
+                style={{
+                  background: 'color-mix(in srgb, var(--bg-surface) 60%, transparent)',
+                  boxShadow: '0 8px 30px rgba(0,0,0,0.03)',
+                }}
+              >
+                <span className="label text-[11px]" style={{ color: 'var(--accent)' }}>{label as string}</span>
+                <span className="text-[14px] font-semibold capitalize" style={{ color: 'var(--text)' }}>{String(value)}</span>
               </div>
             ))}
           </div>
-          <div className="lg:col-span-8">
-            <p className="body-lg" style={{ color: 'var(--text)' }}>{project.description}</p>
+          <div className="lg:col-span-8 flex items-center">
+            <p className="body-lg text-pretty" style={{ color: 'var(--text)', lineHeight: '1.8' }}>{project.description}</p>
           </div>
         </div>
 
         {/* Gallery */}
         {project.gallery?.length > 0 && (
-          <div className="px-container py-20">
-            <div className="flex items-center justify-between mb-12">
-              <span className="label">Gallery</span>
-              <span className="label" style={{ color: 'var(--text-dim)' }}>{project.gallery.length} images</span>
+          <div className="px-container py-24">
+            <div className="flex items-center justify-between mb-8 border-b border-[var(--border)] pb-6">
+              <span className="label text-[13px] tracking-[0.18em]">Project Gallery</span>
+              <span 
+                className="label text-[11px] px-3.5 py-1.5 rounded-full border"
+                style={{
+                  background: 'color-mix(in srgb, var(--bg-surface) 60%, transparent)',
+                  borderColor: 'var(--border)',
+                  color: 'var(--text-muted)'
+                }}
+              >
+                {project.gallery.length} {project.gallery.length === 1 ? 'image' : 'images'}
+              </span>
             </div>
             <ProjectLightbox images={project.gallery} projectTitle={project.title} />
           </div>

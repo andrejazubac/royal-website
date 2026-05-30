@@ -19,8 +19,8 @@ export default function HomePage() {
         <IdentitySection />
         <ServicesSection />
         <StatsSection />
-        <ProcessSection />
         <TransformationSection />
+        <ProcessSection />
         <WorkSection />
         <TestimonialsSection />
         <CTASection />

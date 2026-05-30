@@ -66,9 +66,9 @@ export function CTASection() {
                 maxWidth: '900px',
                 color: 'var(--text)',
                 fontFamily: 'var(--font-playfair)',
-                fontSize: 'clamp(52px, 8vw, 132px)',
-                lineHeight: 0.9,
-                letterSpacing: '-0.045em',
+                fontSize: 'clamp(40px, 4.5vw, 76px)',
+                lineHeight: 1.02,
+                letterSpacing: '-0.03em',
                 fontWeight: 400,
               }}
             >
