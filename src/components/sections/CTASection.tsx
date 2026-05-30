@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
 import { useLanguage } from '@/components/layout/LanguageProvider'
+import { Magnetic } from '@/components/ui/Magnetic'
 
 export function CTASection() {
   const ref = useScrollReveal<HTMLElement>({ stagger: 0.12 })
@@ -90,28 +91,31 @@ export function CTASection() {
             <p style={{ margin: 0, color: 'color-mix(in srgb, var(--text) 82%, transparent)', fontSize: '17px', lineHeight: 1.7 }}>
               {copy.cta.copy}
             </p>
-            <Link
-              href="/contact"
-              style={{
-                minHeight: '58px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                borderRadius: '999px',
-                background: 'var(--accent)',
-                color: 'var(--bg)',
-                textDecoration: 'none',
-                padding: '0 24px',
-                fontFamily: 'var(--font-inter)',
-                fontSize: '12px',
-                fontWeight: 800,
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-              }}
-            >
-              {copy.cta.button}
-              <span aria-hidden="true">&#8594;</span>
-            </Link>
+            <Magnetic range={40} strength={0.3} className="w-full">
+              <Link
+                href="/contact"
+                style={{
+                  minHeight: '58px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  borderRadius: '999px',
+                  background: 'var(--accent)',
+                  color: 'var(--bg)',
+                  textDecoration: 'none',
+                  padding: '0 24px',
+                  fontFamily: 'var(--font-inter)',
+                  fontSize: '12px',
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  cursor: 'none',
+                }}
+              >
+                {copy.cta.button}
+                <span aria-hidden="true">&#8594;</span>
+              </Link>
+            </Magnetic>
             <p className="label" style={{ color: 'color-mix(in srgb, var(--text) 72%, transparent)' }}>
               {copy.cta.phone}
             </p>

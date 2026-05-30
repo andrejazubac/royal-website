@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { useLanguage } from '@/components/layout/LanguageProvider'
+import { Magnetic } from '@/components/ui/Magnetic'
 
 export function HeroSection() {
   const [active, setActive] = useState(0)
@@ -170,51 +171,57 @@ export function HeroSection() {
                   marginTop: '30px',
                 }}
               >
-                <Link
-                  href="/contact"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '12px',
-                    minHeight: '52px',
-                    padding: '0 28px',
-                    borderRadius: '999px',
-                    background: 'rgba(255,255,255,0.82)',
-                    color: '#17130f',
-                    textDecoration: 'none',
-                    fontFamily: 'var(--font-inter)',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '0.02em',
-                    backdropFilter: 'blur(18px)',
-                    boxShadow: '0 18px 70px rgba(0,0,0,0.22)',
-                  }}
-                >
-                  {copy.hero.cta}
-                  <span aria-hidden="true">&#8594;</span>
-                </Link>
+                <Magnetic range={45} strength={0.35}>
+                  <Link
+                    href="/contact"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '12px',
+                      minHeight: '52px',
+                      padding: '0 28px',
+                      borderRadius: '999px',
+                      background: 'rgba(255,255,255,0.82)',
+                      color: '#17130f',
+                      textDecoration: 'none',
+                      fontFamily: 'var(--font-inter)',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      letterSpacing: '0.02em',
+                      backdropFilter: 'blur(18px)',
+                      boxShadow: '0 18px 70px rgba(0,0,0,0.22)',
+                      cursor: 'none',
+                    }}
+                  >
+                    {copy.hero.cta}
+                    <span aria-hidden="true">&#8594;</span>
+                  </Link>
+                </Magnetic>
 
-                <Link
-                  href="/projects"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    minHeight: '52px',
-                    padding: '0 24px',
-                    borderRadius: '999px',
-                    border: '1px solid rgba(255,255,255,0.28)',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    fontFamily: 'var(--font-inter)',
-                    fontSize: '12px',
-                    fontWeight: 700,
-                    letterSpacing: '0.02em',
-                    backdropFilter: 'blur(18px)',
-                    background: 'rgba(255,255,255,0.12)',
-                  }}
-                >
-                  {copy.hero.secondaryCta}
-                </Link>
+                <Magnetic range={45} strength={0.35}>
+                  <Link
+                    href="/projects"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      minHeight: '52px',
+                      padding: '0 24px',
+                      borderRadius: '999px',
+                      border: '1px solid rgba(255,255,255,0.28)',
+                      color: '#fff',
+                      textDecoration: 'none',
+                      fontFamily: 'var(--font-inter)',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      letterSpacing: '0.02em',
+                      backdropFilter: 'blur(18px)',
+                      background: 'rgba(255,255,255,0.12)',
+                      cursor: 'none',
+                    }}
+                  >
+                    {copy.hero.secondaryCta}
+                  </Link>
+                </Magnetic>
               </div>
             </motion.div>
           </AnimatePresence>

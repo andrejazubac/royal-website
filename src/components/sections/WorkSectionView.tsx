@@ -58,6 +58,7 @@ export function WorkSectionView({ projects }: { projects: ProjectCardData[] }) {
             <Link
               key={project._id}
               href={`/projects/${project.slug.current}`}
+              className="group"
               style={{
                 position: 'relative',
                 minHeight: isPrimary ? 'min(720px, 78vh)' : 'min(342px, 38vh)',
@@ -76,7 +77,8 @@ export function WorkSectionView({ projects }: { projects: ProjectCardData[] }) {
                 alt={project.title}
                 fill
                 sizes={isPrimary ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 40vw'}
-                style={{ objectFit: 'cover', transition: 'transform 0.8s ease' }}
+                className="transition-transform duration-[800ms] ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.04]"
+                style={{ objectFit: 'cover' }}
               />
               <div
                 aria-hidden="true"
@@ -117,7 +119,12 @@ export function WorkSectionView({ projects }: { projects: ProjectCardData[] }) {
                   </h3>
                   <p style={{ marginTop: '10px', color: 'rgba(255,255,255,0.72)', fontSize: '14px' }}>{project.location}</p>
                 </div>
-                <span className="label" style={{ color: '#fff' }}>{copy.work.view}</span>
+                <span 
+                  className="label transition-all duration-300 group-hover:translate-x-1 group-hover:text-[var(--accent)]" 
+                  style={{ color: '#fff', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
+                >
+                  {copy.work.view} <span style={{ fontSize: '14px', lineHeight: 1 }}>&#8594;</span>
+                </span>
               </div>
             </Link>
           )

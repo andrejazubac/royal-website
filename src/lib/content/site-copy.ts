@@ -108,8 +108,35 @@ export const siteCopy = {
         { value: 100, suffix: '%', label: 'senior-led delivery' },
       ],
     },
+    transformation: {
+      label: '04 - Evolution',
+      title: 'We transform the ordinary into the exceptional.',
+      subtitle: 'Drag the slider to experience the architectural evolution.',
+      projects: [
+        {
+          id: 'penthouse',
+          title: 'Moscow Penthouse',
+          category: 'Interior Architecture',
+          description: 'We stripped a 240m² shell to its raw concrete, rebuilding it in travertine stone and custom white oak.',
+          beforeLabel: 'Concrete Shell (Before)',
+          afterLabel: 'Living space (After)',
+          beforeImg: '/transformation/living-before.jpg',
+          afterImg: '/transformation/living-after.jpg',
+        },
+        {
+          id: 'villa',
+          title: 'Belgrade Villa',
+          category: 'Residential Construction',
+          description: 'A complete structural restoration wrapping a mid-century modernist villa in premium thermal glass.',
+          beforeLabel: 'Dilapidated State (Before)',
+          afterLabel: 'Completed Residence (After)',
+          beforeImg: '/transformation/villa-before.jpg',
+          afterImg: '/transformation/villa-after.jpg',
+        }
+      ]
+    },
     process: {
-      label: '04 - Process',
+      label: '05 - Process',
       title: 'The experience is as controlled as the final space.',
       steps: [
         {
@@ -135,20 +162,20 @@ export const siteCopy = {
       ],
     },
     work: {
-      label: '05 - Selected Work',
+      label: '06 - Selected Work',
       title: 'Spaces with proof, not promises.',
       allProjects: 'All projects',
       view: 'View',
     },
     testimonial: {
-      label: '06 - Client Standard',
+      label: '07 - Client Standard',
       quote:
         'Royal did not simply complete the work. They protected the standard from the first meeting to the last detail.',
       client: 'Private client',
       context: 'Residential interior / Russia',
     },
     cta: {
-      label: '07 - Start a project',
+      label: '08 - Start a project',
       title: 'Your next space deserves a controlled start.',
       copy: 'We take on a limited number of projects so each site receives senior attention from brief to handover.',
       button: 'Request consultation',
@@ -310,8 +337,35 @@ export const siteCopy = {
         { value: 100, suffix: '%', label: 'ведение старшей командой' },
       ],
     },
+    transformation: {
+      label: '04 - Эволюция',
+      title: 'Мы превращаем обыденное в исключительное.',
+      subtitle: 'Потяните слайдер, чтобы увидеть процесс архитектурной эволюции.',
+      projects: [
+        {
+          id: 'penthouse',
+          title: 'Пентхаус в Москве',
+          category: 'Архитектура интерьера',
+          description: 'Мы очистили каркас площадью 240м² до бетона, воссоздав интерьер в травертине и белом дубе.',
+          beforeLabel: 'Бетонный каркас (До)',
+          afterLabel: 'Готовый интерьер (После)',
+          beforeImg: '/transformation/living-before.jpg',
+          afterImg: '/transformation/living-after.jpg',
+        },
+        {
+          id: 'villa',
+          title: 'Вилла в Белграде',
+          category: 'Строительство жилья',
+          description: 'Реконструкция модернистской виллы с панорамным остеклением фасада теплоэффективным профилем.',
+          beforeLabel: 'Аварийное состояние (До)',
+          afterLabel: 'Завершенная вилла (После)',
+          beforeImg: '/transformation/villa-before.jpg',
+          afterImg: '/transformation/villa-after.jpg',
+        }
+      ]
+    },
     process: {
-      label: '04 - Процесс',
+      label: '05 - Процесс',
       title: 'Опыт работы такой же контролируемый, как и итоговое пространство.',
       steps: [
         {
@@ -337,20 +391,20 @@ export const siteCopy = {
       ],
     },
     work: {
-      label: '05 - Избранные проекты',
+      label: '06 - Избранные проекты',
       title: 'Пространства с доказательством, а не обещанием.',
       allProjects: 'Все проекты',
       view: 'Смотреть',
     },
     testimonial: {
-      label: '06 - Стандарт клиента',
+      label: '07 - Стандарт клиента',
       quote:
         'Royal не просто выполнили работы. Они защитили стандарт проекта от первой встречи до последней детали.',
       client: 'Частный клиент',
       context: 'Жилой интерьер / Россия',
     },
     cta: {
-      label: '07 - Начать проект',
+      label: '08 - Начать проект',
       title: 'Начните пространство с точного контроля.',
       copy: 'Мы берем ограниченное количество проектов, чтобы каждый объект получал внимание старшей команды от брифа до сдачи.',
       button: 'Запросить консультацию',
