@@ -37,7 +37,9 @@ export function IdentitySection() {
       }
     }
 
-    if (reduceMotion) {
+    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024
+
+    if (reduceMotion || isMobile) {
       setVisible()
       return
     }
